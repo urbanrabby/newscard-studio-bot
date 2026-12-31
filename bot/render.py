@@ -21,9 +21,11 @@ class Renderer:
         self.browser.close()
         self.pw.stop()
 
-    def card(self, title, source, date_iso, image_path, card_tag=None):
+    def card(self, title, source, date_iso, image_path, card_tag=None, font_scale=None):
         c = self.cfg
         tag_val = (card_tag if card_tag is not None else c.get("card_tag", "")) or "সর্বশেষ"
+        sc_key = (font_scale or c.get("headline_scale") or "md").strip().lower()
+        sc_val = 0.85 if sc_key == "sm" else (1.14 if sc_key == "lg" else 1.0)
         page = self.browser.new_page(viewport={"width": 480, "height": 900})
         errs = []
         page.on("pageerror", lambda e: errs.append(str(e)))
@@ -89,7 +91,10 @@ class Renderer:
             page.evaluate("""async ([t, f]) => {
                 for (const w of [500, 600, 700, 800]) await document.fonts.load(w + ' 40px "' + f + '"', t + ' ABCabc০১২৩ খবর');
                 await document.fonts.ready; }""", [title + " " + source, c["font"]])
-            data_url = page.evaluate("""(i) => { render(i); render(i); return cv.toDataURL('image/jpeg', 0.93); }""", c["layout"])
+            data_url = page.evaluate("""([i, sc]) => {
+                window._HL_SCALE = sc || 1;
+                render(i); render(i); return cv.toDataURL('image/jpeg', 0.93);
+            }""", [c["layout"], sc_val])
             if errs:
                 raise RuntimeError("পেজ এরর: " + errs[0])
             return base64.b64decode(data_url.split(",", 1)[1])

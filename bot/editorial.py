@@ -353,7 +353,7 @@ def is_low_value(title, desc=""):
     return any(w in text for w in LOW_VALUE_WORDS)
 
 
-def score_article(article, last_source=None):
+def score_article(article, last_source=None, priority_topics=None):
     """০–১০০ ভাইরাল স্কোর। (score, topic, is_breaking, reason)"""
     title = article.get("title", "")
     desc = article.get("description", "")
@@ -403,8 +403,19 @@ def score_article(article, last_source=None):
     elif last_source:
         score += 4
 
+    # ৬. প্রায়োরিটি টপিক বুস্ট (#5)
+    pri = {str(t).strip().lower() for t in (priority_topics or []) if str(t).strip()}
+    is_pri = bool(pri and topic in pri)
+    if is_pri:
+        score += 18
+
     score = max(0, min(100, score))
-    reason = "ব্রেকিং" if is_breaking else (TOPICS[topic]["label"] if topic in TOPICS else "সাধারণ")
+    if is_breaking:
+        reason = "ব্রেকিং"
+    elif is_pri and topic in TOPICS:
+        reason = "প্রায়োরিটি · " + TOPICS[topic]["label"]
+    else:
+        reason = TOPICS[topic]["label"] if topic in TOPICS else "সাধারণ"
     return score, topic, is_breaking, reason
 
 
@@ -459,6 +470,34 @@ def _strip_urls(text):
     return re.sub(r"\s*https?://\S+", "", text or "").strip()
 
 
+BANGLISH_FIXES = (
+    ("crossings", "ক্রসিং"), ("crossing", "ক্রসিং"), ("update", "আপডেট"),
+    ("updates", "আপডেট"), ("report", "প্রতিবেদন"), ("breaking", "ব্রেকিং"),
+    ("source", "সূত্র"), ("meeting", "বৈঠক"), ("decision", "সিদ্ধান্ত"),
+    ("announcement", "ঘোষণা"), ("alert", "সতর্কতা"), ("accident", "দুর্ঘটনা"),
+    ("arrest", "গ্রেপ্তার"), ("police", "পুলিশ"), ("protest", "বিক্ষোভ"),
+    ("market", "বাজার"), ("price", "দাম"), ("school", "স্কুল"),
+    ("college", "কলেজ"), ("university", "বিশ্ববিদ্যালয়"),
+)
+
+
+def clean_banglish_mix(text):
+    """বাংলা বাক্যের ভেতরে ঢুকে পড়া অবাঞ্ছিত ইংরেজি শব্দ (যেমন 'রেল crossings-গুলোতে') খাঁটি বাংলায় ঠিক করে।
+    হ্যাশট্যাগ ও ইংরেজি-প্রধান বাক্য অপরিবর্তিত রাখে।"""
+    if not text or bengali_ratio(text) < 0.35:
+        return text or ""
+    lines = []
+    for line in text.split("\n"):
+        if line.strip().startswith("#"):
+            lines.append(line)
+            continue
+        out = line
+        for en, bn in BANGLISH_FIXES:
+            out = re.sub(r"(?<![A-Za-z#])\b" + re.escape(en) + r"\b(?![A-Za-z])", bn, out, flags=re.I)
+        lines.append(out)
+    return "\n".join(lines)
+
+
 def gemini_rewrite(cfg, a):
     """ঐচ্ছিক: GEMINI_API_KEY সেট করা থাকলে আর্টিকেল পড়ে শিরোনাম ও ক্যাপশন নিজের ভাষায় রিরাইট করে।
     (card_headline, caption) রিটার্ন করে; না পারলে (None, None)।"""
@@ -489,6 +528,7 @@ def gemini_rewrite(cfg, a):
         "  • ২–৩য় লাইন: মূল তথ্যের সহজ বাংলা সারাংশ (নিজের ভাষায়)\n"
         "  • পরের লাইন: পাঠকদের কমেন্ট করার জন্য ১টি প্রাসঙ্গিক প্রশ্ন\n"
         "  • কোনো ইমোজি, স্টিকার, URL বা লিংক লিখবে না!\n"
+        "  • খাঁটি বাংলা নিয়ম: বাংলা বাক্যের ভেতরে কোনো অপ্রয়োজনীয় ইংরেজি শব্দ (যেমন 'রেল crossings-গুলোতে') লিখবে না — সবসময় স্বাভাবিক বাংলা শব্দ (যেমন 'রেলক্রসিংগুলোতে') ব্যবহার করবে।\n"
         "  • Newsroom Safe-Language নিয়ম (খুব জরুরি): কোনো শব্দে '*' বা বিকৃত বানান (যেমন জ*ঙ্গি, সন্ত্রা*স) লিখবে না। "
         "তার বদলে পেশাদার, নিরপেক্ষ সাংবাদিকতার ভাষা ব্যবহার করবে — যেমন: জঙ্গি -> সশস্ত্র গোষ্ঠী, সন্ত্রাসী -> সশস্ত্র সদস্য, "
         "ধর্ষণ -> যৌন নিপীড়ন, আত্মহত্যা -> অস্বাভাবিক মৃত্যু, লাশ -> মরদেহ, রক্তাক্ত -> আহত। "
@@ -531,9 +571,9 @@ def gemini_rewrite(cfg, a):
         if not want_head or not new_head or len(new_head) < 10 or len(new_head) > 120:
             new_head = None
         if new_head:
-            new_head = sanitize_safe_language(new_head)
+            new_head = clean_banglish_mix(sanitize_safe_language(new_head))
         if new_cap:
-            new_cap = sanitize_safe_language(new_cap)
+            new_cap = clean_banglish_mix(sanitize_safe_language(new_cap))
         return new_head, new_cap
     except Exception as ex:
         print("Gemini রিরাইট স্কিপ:", type(ex).__name__)

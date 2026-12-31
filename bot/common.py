@@ -41,7 +41,8 @@ def save_state(s):
     s["seen_titles"] = [x for x in s["seen_titles"] if x[1] >= cutoff][-3000:]
     keep = sorted(s["daily"])[-10:]
     s["daily"] = {k: s["daily"][k] for k in keep}
-    s["posted"] = s["posted"][-200:]
+    posted_cut = (now_utc() - timedelta(days=90)).isoformat()
+    s["posted"] = [p for p in s["posted"] if (p.get("at") or "") >= posted_cut][-200:]
     os.makedirs(os.path.dirname(STATE_PATH), exist_ok=True)
     with open(STATE_PATH, "w", encoding="utf-8") as f:
         json.dump(s, f, ensure_ascii=False, indent=1, sort_keys=True)

@@ -250,5 +250,25 @@ class TestEditorialFeatures(unittest.TestCase):
         }), "দুর্ঘটনা")
 
 
+    def test_banglish_cleanup_priority_boost_and_font_scale(self):
+        import main as M
+        self.assertEqual(ED.clean_banglish_mix("রেল crossings-গুলোতে নিরাপত্তা দরকার\n#RailSafety"), "রেল ক্রসিং-গুলোতে নিরাপত্তা দরকার\n#RailSafety")
+        # ইংরেজি শিরোনাম অপরিবর্তিত থাকে
+        self.assertEqual(ED.clean_banglish_mix("Latest market price update today"), "Latest market price update today")
+        # প্রায়োরিটি টপিক বুস্ট (+18)
+        art = {"title": "বিসিবির সিদ্ধান্তে বাংলাদেশ ক্রিকেট দলের নতুন ম্যাচ ঘোষণা", "description": ""}
+        s_norm, top, _, _ = ED.score_article(art, priority_topics=[])
+        s_pri, _, _, r_pri = ED.score_article(art, priority_topics=[top])
+        self.assertGreaterEqual(s_pri, s_norm)
+        if s_norm < 100:
+            self.assertGreater(s_pri, s_norm)
+        self.assertIn("প্রায়োরিটি", r_pri)
+        # recard font_scale override
+        p = {"title": "শিরোনাম", "card_tag": "সর্বশেষ"}
+        ch = M.apply_recard_overrides(p, font_scale="lg")
+        self.assertEqual(p["font_scale"], "lg")
+        self.assertIn("ফন্ট সাইজ", ch)
+
+
 if __name__ == "__main__":
     unittest.main()

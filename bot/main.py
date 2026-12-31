@@ -178,7 +178,7 @@ def collect(cfg, state):
             print("বাদ (ব্লক শব্দ '%s'):" % bw, it["title"][:50])
             C.mark_seen(state, it["link"], it["title"])
             continue
-        sc, topic, brk, reason = ED.score_article(it, last_src)
+        sc, topic, brk, reason = ED.score_article(it, last_src, cfg.get("priority_topics"))
         if skip_low and topic == "low_value":
             print("বাদ (কম রিচ/বিজ্ঞাপন):", it["title"][:50])
             C.mark_seen(state, it["link"], it["title"])
@@ -207,14 +207,21 @@ def issue_body(cfg, a, fname, safety_info=None):
 
 
 def post_now(cfg, a, jpeg, custom_caption=None):
-    cap = strip_hl_markers((custom_caption or "").strip() or caption(cfg, a))
+    cap = ED.clean_banglish_mix(strip_hl_markers((custom_caption or "").strip() or caption(cfg, a)))
     post_id, _ = fb.post_photo(cfg, jpeg, cap)
     comment_note = ""
+    cparts = []
     if cfg.get("link_placement", "none") == "comment" and a.get("link"):
+        cparts.append("বিস্তারিত: " + a["link"])
+    if cfg.get("auto_first_comment", False):
+        fc = ED.clean_banglish_mix(ED.sanitize_safe_language((cfg.get("first_comment_text") or "").strip()))
+        if fc:
+            cparts.append(fc)
+    if cparts:
         try:
-            fb.post_comment(cfg, post_id, "বিস্তারিত: " + a["link"])
+            fb.post_comment(cfg, post_id, "\n\n".join(cparts))
         except fb.FBError as ex:
-            comment_note = " (১ম কমেন্টে লিংক দেওয়া যায়নি: %s)" % ex
+            comment_note = " (১ম কমেন্ট দেওয়া যায়নি: %s)" % ex
     return post_id, comment_note
 
 
@@ -639,16 +646,20 @@ def cmd_telegram_test():
         sys.exit(1)
 
 
-def apply_recard_overrides(p, headline="", tag=""):
+def apply_recard_overrides(p, headline="", tag="", font_scale=""):
     changed = []
     h = (headline or "").strip()[:200]
     t = (tag or "").strip()[:40]
+    fs = (font_scale or "").strip().lower()
     if h:
         p["title"] = h
         changed.append("শিরোনাম")
     if t:
         p["card_tag"] = t
         changed.append("ট্যাগ")
+    if fs in ("sm", "md", "lg"):
+        p["font_scale"] = fs
+        changed.append("ফন্ট সাইজ")
     return changed
 
 
@@ -661,7 +672,8 @@ def cmd_recard():
         sys.exit(1)
     headline_ov = os.environ.get("HEADLINE_OVERRIDE", "").strip()
     tag_ov = os.environ.get("TAG_OVERRIDE", "").strip()
-    changed = apply_recard_overrides(p, headline_ov, tag_ov)
+    fs_ov = os.environ.get("FONT_SCALE_OVERRIDE", "").strip()
+    changed = apply_recard_overrides(p, headline_ov, tag_ov, fs_ov)
     CB.pull()
     custom_path = os.path.join(CB.CARDS, "custom-%s.jpg" % num)
     src_path = custom_path if os.path.exists(custom_path) else (os.path.join(CB.CARDS, p["raw_file"]) if p.get("raw_file") else "")
@@ -671,7 +683,7 @@ def cmd_recard():
     rcfg = dict(cfg, min_image_width=min(cfg.get("min_image_width", 500), 300))
     from render import Renderer
     with Renderer(rcfg) as R:
-        jpeg = R.card(p["title"], p["source"], p.get("date") or C.dhaka_today(), src_path, card_tag=p.get("card_tag") or ED.resolve_card_tag(cfg, p))
+        jpeg = R.card(p["title"], p["source"], p.get("date") or C.dhaka_today(), src_path, card_tag=p.get("card_tag") or ED.resolve_card_tag(cfg, p), font_scale=p.get("font_scale"))
     with open(os.path.join(CB.CARDS, p["file"]), "wb") as f:
         f.write(jpeg)
     if os.path.exists(custom_path):

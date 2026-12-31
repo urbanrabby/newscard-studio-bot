@@ -38,6 +38,10 @@
   "language_mode": "bn",
   "safety_guard": true,
   "blocked_words": [],
+  "headline_scale": "md",
+  "priority_topics": [],
+  "auto_first_comment": false,
+  "first_comment_text": "",
   "graph_version": "",
   "sources": [
     {

@@ -15,6 +15,10 @@ on:
         description: "নতুন ট্যাগ (ঐচ্ছিক)"
         required: false
         type: string
+      font_scale:
+        description: "শিরোনামের ফন্ট সাইজ: sm / md / lg"
+        required: false
+        type: string
 
 concurrency:
   group: bot
@@ -46,6 +50,7 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.inputs.issue_number }}
           HEADLINE_OVERRIDE: ${{ github.event.inputs.headline }}
           TAG_OVERRIDE: ${{ github.event.inputs.card_tag }}
+          FONT_SCALE_OVERRIDE: ${{ github.event.inputs.font_scale }}
         run: python bot/main.py recard
       - name: স্টেট সংরক্ষণ
         run: |
