@@ -1,1 +1,110 @@
-﻿{}
+{
+ "daily": {
+  "2027-01-01": {
+   "cards": 5,
+   "posted": 0
+  }
+ },
+ "pending": {
+  "1": {
+   "card_tag": "অপরাধ",
+   "created": "2026-12-31T20:57:05.372249+00:00",
+   "date": "2027-01-01",
+   "description": "যশোরে কার্যক্রম নিষিদ্ধ আওয়ামী লীগের নেতাকর্মীদের সহিংসতার মধ্যে গুলিবিদ্ধ হয়ে জেলা গোয়েন্দা পুলিশের (ডিবি) উপপরিদর্শক (এসআই) বাবলা দাস নিহত হওয়ার ঘটনায় মামলা হয়েছে। ঘটনার চার দিন পর করা এ মামলায় শতাধিক ব্যক্তিকে আসামি…",
+   "file": "2027-01-01-750625371.jpg",
+   "link": "https://www.jagonews24.com/country/news/1196156",
+   "raw_file": "",
+   "safety": null,
+   "source": "জাগো নিউজ",
+   "title": "যশোরে এসআই বাবলা দাস হত্যায় মামলা, আসামি শতাধিক"
+  },
+  "2": {
+   "card_tag": "ঢাকা",
+   "created": "2026-12-31T20:57:06.933040+00:00",
+   "date": "2027-01-01",
+   "description": "কবি জসীমউদ্‌দীন হলের প্রাধ্যক্ষ জানান, মেহেদী দীর্ঘদিন ধরে মানসিকভাবে অবসাদগ্রস্ত ছিলেন।",
+   "file": "2027-01-01-750626933.jpg",
+   "link": "https://www.prothomalo.com/bangladesh/capital/88310quw9k",
+   "raw_file": "raw-2027-01-01-750626933.avif",
+   "safety": null,
+   "source": "প্রথম আলো",
+   "title": "ঢাকা বিশ্ববিদ্যালয়ের হলে ঝুলন্ত অবস্থায় শিক্ষার্থীকে উদ্ধার, হাসপাতালে নেওয়ার পর মৃত ঘোষণা"
+  },
+  "3": {
+   "card_tag": "দুর্ঘটনা",
+   "created": "2026-12-31T20:57:07.406072+00:00",
+   "date": "2027-01-01",
+   "description": "",
+   "file": "2027-01-01-750627407.jpg",
+   "link": "https://news.google.com/rss/articles/CBMipAVBVV95cUxOZFV0U1M1QzBUQzVFQXhzOG1HT1l4YzNKU2hnWkk2eVdPcFdXaFpEelB4S2tiZXFKZUdHRTc2REI1aE1ydUZmXzBtQTNwdG9yaTkwZE9nM3NIeWhNdUtVczVJMlFpUFFEOGhwS0NrOThPbm1FZ3BjcHFlOEF0b3lhQmJSbVRkb2Jvc1VURnJQUUpTT0JWS19WTXFXeFFXa2pPeUN3Wlhhd1RIelZLcWgtSE9tRTN5ZjFHWW5reVlFS1lyc2Z6MnB2SFNLV2FGLWFGR3VObUkxTUc4UDlpTDA3UEJrOVMyNjlWbEpqY0VSaDdGWkV0b2VpV0lYY19NUnk0SGRvcW44NWN5dmxXTXBKQ1dBblB0ajNkM2RzV3BOVmN4VEx5T0lFME54SDNvQVRaZi1WY3ZOVk13X1ppbkFkQmp2a1hCQ2t1WTN3Wkd3STRLQjJpYkp0d0RxVTBaLWpHbDFMZF9pbjdHamo2eFczMzNJYjl6SmlnMGpzRUhBaklZMGN4SE51ZVFzTEJmR0RQSndSS3M3bURHOWpabFh4dHNmSHBfUy10WjA4R1M4dFB1UUlWSFlYMlowdVJQZEZZMERuMnVXaHUwVjBzTzl1NXNWN1dmQlVZaklhQTd2akJtTHpIX2NqQTFSRldmckdHSm1zRnhlS1RtT2FBaGlzRjY5TnBwcXJ6ZHA4eF9GWEoxOTFIUVBRRW9nUFRuTWxzM0lIZ1dPU1pLdnVEYWlZTTlFbnloLUdIMHdVRl9OUDBNb0hybzZJZDdZN2FxcE9LYWhZalByVEptRjNpUmhnTExHamZfSjBwRjFiNmpBQ0cyY1N3eDFZdUF2UmFOX2dSNG5wYXVaaHB1dzUtcG9uYktKdTAxOXNlczNERWdRWUVTdDds?oc=5",
+   "raw_file": "",
+   "safety": null,
+   "source": "মানবজমিন",
+   "title": "ব্রাহ্মণবাড়িয়ায় পাঁচ যানবাহনে ট্রেনের ধাক্কা নিহত ১, আহত ৫"
+  },
+  "4": {
+   "card_tag": "দেশজুড়ে",
+   "created": "2026-12-31T20:57:07.930326+00:00",
+   "date": "2027-01-01",
+   "description": "নোয়াখালীর সুবর্ণচরে মোটরসাইকেলের নিয়ন্ত্রণ হারিয়ে বৈদ্যুতিক খুঁটিতে ধাক্কা লেগে নুর ইসলাম রনি (১৫) নামের এক তরুণ নিহত হয়েছে। এ ঘটনায় আবির হোসেন নামের আরও একজন গুরুতর আহত হয়েছেন...",
+   "file": "2027-01-01-750627933.jpg",
+   "link": "https://www.jagonews24.com/country/news/1196155",
+   "raw_file": "",
+   "safety": null,
+   "source": "জাগো নিউজ",
+   "title": "বৈদ্যুতিক খুঁটিতে মোটরসাইকেলের ধাক্কা, শিবির নেতা নিহত"
+  },
+  "5": {
+   "card_tag": "জাতীয়",
+   "created": "2026-12-31T20:57:08.934810+00:00",
+   "date": "2027-01-01",
+   "description": "ক্র্যাবের নতুন নেতৃত্বে আলাউদ্দিন আরিফ ও সিরাজুল ইসলাম",
+   "file": "2027-01-01-750628938.jpg",
+   "link": "https://www.prothomalo.com/bangladesh/n87obtljip",
+   "raw_file": "raw-2027-01-01-750628938.avif",
+   "safety": null,
+   "source": "প্রথম আলো",
+   "title": "ক্র্যাবের সভাপতি আলাউদ্দিন, সাধারণ সম্পাদক সিরাজুল"
+  }
+ },
+ "posted": [],
+ "seen_titles": [
+  [
+   "উপহার নববর্ষে পেলেন প্রধানমন্ত্রীর শুভেচ্ছা সরকারপ্রধান সার্কের",
+   "2026-12-31T20:57:04.370532+00:00"
+  ],
+  [
+   "দেশের নববর্ষের পাকিস্তানসহ প্রধানমন্ত্রীর ভারত শুভেচ্ছা সরকারপ্রধানকে",
+   "2026-12-31T20:57:04.371291+00:00"
+  ],
+  [
+   "আসামি এসআই দাস বাবলা মামলা যশোরে শতাধিক হত্যায়",
+   "2026-12-31T20:57:11.403987+00:00"
+  ],
+  [
+   "অবস্থায় উদ্ধার ঘোষণা ঝুলন্ত ঢাকা নেওয়ার পর বিশ্ববিদ্যালয়ের মৃত শিক্ষার্থীকে হলে হাসপাতালে",
+   "2026-12-31T20:57:11.838935+00:00"
+  ],
+  [
+   "আহত ট্রেনের ধাক্কা নিহত পাঁচ ব্রাহ্মণবাড়িয়ায় যানবাহনে",
+   "2026-12-31T20:57:12.350306+00:00"
+  ],
+  [
+   "খুঁটিতে ধাক্কা নিহত নেতা বৈদ্যুতিক মোটরসাইকেলের শিবির",
+   "2026-12-31T20:57:12.826802+00:00"
+  ],
+  [
+   "আলাউদ্দিন ক্র্যাবের সভাপতি সম্পাদক সাধারণ সিরাজুল",
+   "2026-12-31T20:57:13.310492+00:00"
+  ]
+ ],
+ "seen_urls": {
+  "jagonews24.com/country/news/1196155": "2026-12-31T20:57:12.826802+00:00",
+  "jagonews24.com/country/news/1196156": "2026-12-31T20:57:11.403987+00:00",
+  "news.google.com/rss/articles/cbmikgdbvv95cuxquw8xwdnmx29wmndjak5aagiymtb0b3lis1dptnngdwfudjldzzq5efg5yum2mfq2c2nebfvhthk4n2r5z0ozmdzveetjsulooejwckl4odvuzklbdwpsehp1x29jctfurmrnwu9sufrcttitltlyqmc2nxhotjf4uhhlsunfztnyzgpjnw1kswhyejh2ovz2n29qyvq1mkp5cwtqzuxwchlktudyukg3vnnbzglotdv0zdbfcndym3m3ztzwwhy1d3lycuxhndzln05zsfluvellu2rryjrvmetuclf1vk94q0dkaxrsv0iwrjrhtvnjdwhpvti2b0rzwtattkzwstvlsf82metoyk45eljjc3oxu01yodmts2nkow1xtm4ybjnytwxqadk5mmxyu3zjee9zbuvrbkzqegfxthn6ze5cnnpby2jvc3pkcghmagvgc25vqxfua3jvaxbfmuh2dwxxaxrmrtz2twlxzzlzsutsv3bqslc0nfzhmmzzu0drdwt3n0pfovvwczriyvnvnvoyu2lpu2y0ewrus0flblvusjlkrfn2mwj1cvdnuthvq0pob0poewqzb2rpnzu4sk1xwlvbaznkalfwshk1slpmskrlstzlqwxsbmnyckzwunh6ck9ru2xztnbzuzzwsvhzz2s4lxq2c2dqoxvsmexsz0nzsfgzuwhfbglmqmhpotf0nwnowfc2eg9yugvubg9zzfjlqk95suqzr1vfv1ldofhtdwxeauxtykvjogxhekryawixufe5xzhnu2non2dut19cug9hz0poevjmbtyttvpnne9uc2s3edjvae5drzgtelu2mvvpnji2bejwngcwm1vjmedybmrvd3gzmgvhql9xr3m0shnroupka19jdhhkrvvtzzbxeg8wohznn21rvc1zbjf5zk5fylpqzfnlrlpxus1ua0w5dgndsflewgfrqtj5qlhpwfh2ludss2htnnlhbty3t1r0d0fvei1os1bgr0zwunfjwgjlee10txvvu2lyajdtmvrwbzrzt3lus2jhv1zgoxzyunowyupin2ptmdbgverdowjsnmhlrfhideg1bjjkethxnkrgaergt2r3tu9vtgs4ddhyzffqcufamne4zjdvs1dsuedhwxhqmgzymvm0cwe3a2pjamv6sfrjs09kvlllwehoc3p4nzbtnllnugi0zw": "2026-12-31T20:57:04.370532+00:00",
+  "news.google.com/rss/articles/cbmipavbvv95cuxozfv0u1m1qzbuqzvfqxhzog1ht1l4yznku2hnwkk2evdpcfdxafpeelb4s2tizxfkzudhrtc2rei1ae1yduzmxzbtqtnwdg9yatkwze9nm3niewhndutvczvjmlfpuffeoghws0nrothpbm1fz3bjchfloef0b3lhqmjsbvrkb2jvc1vurnjquuptt0jws19wtxfxeffxa2ppeun3wlhhd1rielzlcwgtse9trtn5zjfhww5revlfs1lyc2z6mnb2sfnlv2fglwfgr3vobukxtuc4udlptda3uejrovmynjlwbepqy0vsaddgwkv0b2vpv0lyy19nunk0sgrvcw44nwn5dmxxtxbkq1dbblb0ajnkm2rzv3bovmn4vex5t0lfme54sdnvqvrazi1wy3zovk13x1ppbkfkqmp2a1hcq2t1wtn3wkd3strlqjjpykp0d0rxvtbalwphbdfmzf9pbjdhamo2efczmznjyjl6smlnmgpzruhbaklzmgn4se51zvfztejmr0rqsndss3m3burhowpabfh4dhnmshbfuy10wja4r1m4dfb1uulwsflymlowdvjqzezzmerumnvxahuwvjbztzl1nxnwn1dmqlvzaklhqtd2akjtthpix2nqqtfsrldmckdhsm1zrnhls1rtt2fbaglzrjy5tnbwcxj6zha4ef9gweoxotfiuvbrrw9nufrutwxzm0liz1dpu1pldnveywlzttlfbnloludimhdvrl9oudbnb0hybzzjzddzn2fxce9lywhzalbyveptrjnpumhntexhamzfsjbwrjfinmpbq0cyy1n3edfzduf2umfox2dsng5wyxvaahb1dzutcg9uyktkdtaxoxnlcznerwdrwuvtddds": "2026-12-31T20:57:12.350306+00:00",
+  "news.google.com/rss/articles/cbmizarbvv95cuxndgnwqlliamr2otnivhiwsll2me1jtutva1phvm9zatblmnjure5ycxjlu2k0cer1vepwddbrvwn3mg40dvzvtnvque0wzgfiada0vldwu0tuwmtidhzntxdkr0n5shlvm2izz0fqogvnudlfr2jdnjbyu29jswzpynjvsujytklotvdtvxpbqlowmgvvwkptqwlrc1d1bnzrlutysu0tehfds3n5cutmuy1lrvmxuw11zgfyujburjjhznbfwthizuf4cgppegw5ckzywfnlb3i3ytfwazfuu1fkwvlpck83sxrkqupowmhyenj1dgp5t2jesw96bfzvogu1c09ktnnsy29nzdlrrhu2bxu2y3bzn2zlu3a1cwg2bxpkeu9wquvaetlvmw80wdhrmtzrddbrvhfkoge5ymxqt1hkvtu0qwvdluzktfjlbl9vn3vrsv90t1fcufq0sjb6rfczbfdnthztoudkyu9wceffzxl2mwnkv3dkwgn0zmcwsndst3k4dhvjvglmb0znvkz4mdvqsxl3vutkudn3oxbtrlbrttqtaxdncmy5surcwenhcjb5s2exqtvnzffcejffywznwnr1zznvrxjpnnuwsvn3ef9neg9qstc3tjjuyudxtgc4q1firexuzhp3vvd2czi1duo1elhlv0hsrl9yzzhgvha1cen2umzlwdlvclznds1scelzukdqndfomgjnafgytlrxntnzchldexa2svdem0vyc3lrtmzzq0nkzuvkndhfaztsadieqvvfexfmttdiuvpxqlj5vtbndwriukdzekxnzhz4r2fczezpuez5a2ozn0hnnwk2wg5qnen6sfvob3hsvudoanhlqjqxltnkr1fxcfljdxzesmv2uzfqnndnmkg3szz4eup4euhxd0rxmjnxadzdzjrbnu85sv9lcfiwzhnjvnexouiya2hqz1parze3zxzrd2lbalp1u29lem5qwfjpeedanhncuuvzt2p0wkxrrjhmchphd1f0rtzscnrfqtd6nwexz2l2sde3qli2atfrrwszvldedumxrhkzuflvcmf5d0q2wddizmxfdfrxyw9hotrxqlyywuiwwdvtujdpwvfptxi0btjmry15bzjynkhbbwl6uxnvvenacl9numzyt2tkww8ys1jicmhbeg41tznxu0febez0v0npz0nomwnubexqvfnowwpgrwpqahk5bvpeltnjmznpa01uugtdc093z2rotdzvvu5dzhzwmtjfsfzfs2drsu1tzjnvz1z2yus4n080ngxwuxforvbolwjznefmbhyxzkxxsuzhyw1rdxpjq2dqavj1ty1mqmr5wwfmbljzu2xlul92rhl0uglfaglqqju2ny1zrllrdxjvvtfkq1v0rnl4nfo0q0fmbfhrchd5rdmytvhfsw9vbwf1v2nxdnjmudzryndmuzdgd2rbwmlxzhhsenzqvzjeyknnvxc1vfqwvk9aum1orwraweplvjhtymrwcmdpvnvcaxzotddlr3pgmw5qulbeovphehpim1rrz0etc3zdcgtb": "2026-12-31T20:57:04.371291+00:00",
+  "prothomalo.com/bangladesh/capital/88310quw9k": "2026-12-31T20:57:11.838935+00:00",
+  "prothomalo.com/bangladesh/n87obtljip": "2026-12-31T20:57:13.310492+00:00"
+ }
+}
