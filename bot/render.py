@@ -93,7 +93,7 @@ class Renderer:
                 for (const w of [500, 600, 700, 800]) await document.fonts.load(w + ' 40px "' + f + '"', t + ' ABCabc০১২৩ খবর');
                 await document.fonts.ready; }""", [title + " " + source, c["font"]])
             hd_scale = 2 if int(c.get("render_scale", 2) or 2) >= 2 else 1
-            jpeg_q = float(c.get("jpeg_quality", 0.96) or 0.96)
+            jpeg_q = float(c.get("jpeg_quality", 0.98) or 0.98)
             data_url = page.evaluate("""([i, sc, rscale, jq]) => {
                 window._HL_SCALE = sc || 1;
                 cv.width = 1080 * rscale;
