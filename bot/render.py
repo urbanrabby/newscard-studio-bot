@@ -88,6 +88,7 @@ class Renderer:
                 page.wait_for_function("logos.length>0", timeout=10000)
                 page.evaluate("""async () => { const s = document.getElementById('logoSel');
                     s.length = 1; logos.forEach((l, i) => s.add(new Option(l.name, i))); s.value = '0'; await pickLogo(); }""")
+                page.wait_for_function("!!logo && logo.complete && logo.naturalWidth > 0", timeout=10000)
             # ফন্ট (বাংলা ও ইংরেজি দুই সাবসেটই) লোড করা
             page.evaluate("""async ([t, f]) => {
                 for (const w of [500, 600, 700, 800]) await document.fonts.load(w + ' 40px "' + f + '"', t + ' ABCabc০১২৩ খবর');
