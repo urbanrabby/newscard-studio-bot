@@ -54,8 +54,9 @@ class Renderer:
             else:
                 page.evaluate("""async ([srcName]) => {
                     const bg = document.createElement('canvas');
-                    bg.width = 1080; bg.height = 810;
+                    bg.width = 2160; bg.height = 1620;
                     const g = bg.getContext('2d');
+                    g.scale(2, 2);
                     const grad = g.createRadialGradient(540, 390, 40, 540, 390, 650);
                     grad.addColorStop(0, '#9e0000');
                     grad.addColorStop(0.55, '#4a0004');
@@ -91,10 +92,18 @@ class Renderer:
             page.evaluate("""async ([t, f]) => {
                 for (const w of [500, 600, 700, 800]) await document.fonts.load(w + ' 40px "' + f + '"', t + ' ABCabc০১২৩ খবর');
                 await document.fonts.ready; }""", [title + " " + source, c["font"]])
-            data_url = page.evaluate("""([i, sc]) => {
+            hd_scale = 2 if int(c.get("render_scale", 2) or 2) >= 2 else 1
+            jpeg_q = float(c.get("jpeg_quality", 0.96) or 0.96)
+            data_url = page.evaluate("""([i, sc, rscale, jq]) => {
                 window._HL_SCALE = sc || 1;
-                render(i); render(i); return cv.toDataURL('image/jpeg', 0.93);
-            }""", [c["layout"], sc_val])
+                cv.width = 1080 * rscale;
+                cv.height = H * rscale;
+                x.setTransform(rscale, 0, 0, rscale, 0, 0);
+                x.imageSmoothingEnabled = true;
+                x.imageSmoothingQuality = 'high';
+                render(i);
+                return cv.toDataURL('image/jpeg', jq);
+            }""", [c["layout"], sc_val, hd_scale, jpeg_q])
             if errs:
                 raise RuntimeError("পেজ এরর: " + errs[0])
             return base64.b64decode(data_url.split(",", 1)[1])

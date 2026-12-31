@@ -39,6 +39,8 @@
   "safety_guard": true,
   "blocked_words": [],
   "headline_scale": "md",
+  "render_scale": 2,
+  "jpeg_quality": 0.96,
   "priority_topics": [],
   "auto_first_comment": false,
   "first_comment_text": "",

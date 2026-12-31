@@ -784,7 +784,7 @@ addEventListener("paste",e=>{const f=[...(e.clipboardData?.files||[])].find(f=>f
 async function pickLogo(){const l=logos[$("logoSel").value];logo=l?await load(l.src).catch(()=>null):null;store.set("logoSel3",$("logoSel").value);draw()}
 function listLogos(sel){const s=$("logoSel");s.length=1;logos.forEach((l,i)=>s.add(new Option(l.name,i)));s.value=logos[sel]?sel:"";pickLogo()}
 function keep(){if(!store.set("logos3",JSON.stringify(logos)))$("msg").textContent="লোগোটি পরের বারের জন্য সংরক্ষণ করা গেল না।"}
-$("logoFile").onchange=async e=>{for(const f of e.target.files){try{const i=await load(await read(f)),s=Math.min(1,500/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.max(1,i.width*s);c.height=Math.max(1,i.height*s);c.getContext("2d").drawImage(i,0,0,c.width,c.height);logos.push({name:f.name.replace(/\.\w+$/,""),src:c.toDataURL()})}catch(er){$("msg").textContent="লোগো ফাইলটি খোলা গেল না।"}}keep();listLogos(logos.length-1);e.target.value=""};
+$("logoFile").onchange=async e=>{for(const f of e.target.files){try{const i=await load(await read(f)),s=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.max(1,i.width*s);c.height=Math.max(1,i.height*s);c.getContext("2d").drawImage(i,0,0,c.width,c.height);logos.push({name:f.name.replace(/\.\w+$/,""),src:c.toDataURL()})}catch(er){$("msg").textContent="লোগো ফাইলটি খোলা গেল না।"}}keep();listLogos(logos.length-1);e.target.value=""};
 $("logoSel").onchange=pickLogo;
 $("del").onclick=()=>{const i=$("logoSel").value;if(i==="")return;logos.splice(i,1);keep();listLogos("")};
 const loadFont=n=>Promise.all([500,600,700,800].map(w=>document.fonts.load(w+' 40px "'+n+'"',"বাংলা A"))).then(draw,draw);
