@@ -410,7 +410,9 @@ def score_article(article, last_source=None, priority_topics=None):
         score += 18
 
     score = max(0, min(100, score))
-    if is_breaking:
+    if is_breaking and is_pri:
+        reason = "প্রায়োরিটি · ব্রেকিং"
+    elif is_breaking:
         reason = "ব্রেকিং"
     elif is_pri and topic in TOPICS:
         reason = "প্রায়োরিটি · " + TOPICS[topic]["label"]
