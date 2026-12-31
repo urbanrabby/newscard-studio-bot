@@ -234,5 +234,21 @@ class TestEditorialFeatures(unittest.TestCase):
         self.assertEqual(M.due_scheduled_issues(st, now), ["1"])
 
 
+    def test_accident_and_crime_tags_separated(self):
+        cfg = {"card_tag": "সর্বশেষ", "auto_card_tag": True}
+        self.assertEqual(ED.resolve_card_tag(cfg, {
+            "link": "https://www.channelionline.com/train-hits-5-vehicles-1-killed/",
+            "title": "ব্রাহ্মণবাড়িয়ায় ট্রেনের ধাক্কায় ৫ যানবাহন দুমড়ে-মুচড়ে নিহত ১",
+        }), "দুর্ঘটনা")
+        self.assertEqual(ED.resolve_card_tag(cfg, {
+            "link": "https://www.channelionline.com/student-killed-loud-motorcycle-sound/",
+            "title": "মোটরসাইকেলের বিকট শব্দ নিয়ে তর্কের জেরে স্কুলশিক্ষার্থীকে কুপিয়ে হত্যা",
+        }), "অপরাধ")
+        self.assertEqual(ED.resolve_card_tag(cfg, {
+            "link": "https://example.com/accident/123",
+            "title": "একটি খবর",
+        }), "দুর্ঘটনা")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -270,7 +270,8 @@ URL_CATEGORY_TAGS = [
     (("weather", "environment", "climate", "abohawa", "poribesh"), "আবহাওয়া"),
     (("opinion", "editorial", "column", "motamot"), "মতামত"),
     (("religion", "islam", "dhormo"), "ধর্ম"),
-    (("accident", "crime", "durghotona", "oporadh"), "অপরাধ"),
+    (("accident", "durghotona", "fire", "crash"), "দুর্ঘটনা"),
+    (("crime", "oporadh"), "অপরাধ"),
     (("dhaka", "capital", "rajdhani"), "ঢাকা"),
     (("city-news", "country", "district", "saradesh", "deshjure", "across-country", "regional", "all-bangladesh", "bangladesh-news"), "দেশজুড়ে"),
     (("national", "bangladesh", "jatio"), "জাতীয়"),
@@ -280,12 +281,34 @@ URL_CATEGORY_TAGS = [
 
 def resolve_card_tag(cfg, a):
     """ভুল না করে নির্ভুল কার্ড ট্যাগ নির্ধারণ করে:
-    ১) URL পাথ সেগমেন্ট (সর্বোচ্চ নির্ভুল)
-    ২) উচ্চ-আত্মবিশ্বাসের টপিক কীওয়ার্ড (কমপক্ষে ২টি ম্যাচ)
-    ৩) নিশ্চিত না হলে নিরাপদে ডিফল্ট card_tag ('সর্বশেষ')।"""
+    ১) শিরোনামের স্পষ্ট দুর্ঘটনা / অপরাধ সংকেত (যাতে 'স্কুলশিক্ষার্থীকে হত্যা' -> শিক্ষা বা 'ট্রেন দুর্ঘটনা' -> অপরাধ না হয়)
+    ২) URL পাথ সেগমেন্ট
+    ৩) উচ্চ-আত্মবিশ্বাসের টপিক কীওয়ার্ড (কমপক্ষে ২টি ম্যাচ)
+    ৪) নিশ্চিত না হলে নিরাপদে ডিফল্ট card_tag ('সর্বশেষ')।"""
     fallback = (cfg.get("card_tag") or "সর্বশেষ").strip() or "সর্বশেষ"
     if not cfg.get("auto_card_tag", True):
         return fallback
+    title = (a.get("title") or "")
+    desc = (a.get("description") or "")
+    tlow = title.lower()
+    text = (title + " " + desc).lower()
+    accident_cues = (
+        "দুর্ঘটনা", "ট্রেনের ধাক্কা", "ট্রেন দুর্ঘটনা", "সড়ক দুর্ঘটনা", "সড়ক দুর্ঘটনা",
+        "বাস উল্টে", "বাসের ধাক্কা", "ট্রাকের ধাক্কা", "মুখোমুখি সংঘর্ষ", "দুমড়ে-মুচড়ে",
+        "দুমড়ে-মুচড়ে", "দুমড়েমুচড়ে", "দুমড়েমুচড়ে", "রেলক্রসিং", "নৌকাডুবি", "লঞ্চডুবি",
+        "অগ্নিকাণ্ড", "আগুন লেগে", "বিমান দুর্ঘটনা", "মোটরসাইকেল দুর্ঘটনা",
+        "train hit", "train crash", "road accident", "bus crash", "fire broke out", "collision",
+    )
+    crime_cues = (
+        "কুপিয়ে হত্যা", "কুপিয়ে হত্যা", "গুলি করে হত্যা", "পিটিয়ে হত্যা", "পিটিয়ে হত্যা",
+        "শ্বাসরোধে হত্যা", "হত্যা", "খুন", "ধর্ষণ", "গণধর্ষণ", "অপহরণ", "ছিনতাই", "ডাকাতি",
+        "চাঁদাবাজি", "গ্রেপ্তার", "গ্রেফতার", "মরদেহ উদ্ধার", "প্রতারণা", "মাদক", "সন্ত্রাসী",
+        "hacked to death", "shot dead", "murder", "killed in attack", "arrested", "robbery", "rape",
+    )
+    if any(w in tlow for w in accident_cues):
+        return "দুর্ঘটনা"
+    if any(w in tlow for w in crime_cues):
+        return "অপরাধ"
     link = (a.get("link") or "").lower()
     if link and "news.google.com/" not in link:
         m = re.match(r"^https?://[^/]+(/[^?#]*)", link)
@@ -296,9 +319,8 @@ def resolve_card_tag(cfg, a):
             if any(k in head_segs for k in keys):
                 return tag
     # URL থেকে নিশ্চিত হওয়া না গেলে শুধু ২+ শক্তিশালী কীওয়ার্ড ম্যাচ হলেই টপিক ট্যাগ দেব
-    title = (a.get("title") or "")
-    desc = (a.get("description") or "")
-    text = (title + " " + desc).lower()
+    if any(w in text for w in accident_cues):
+        return "দুর্ঘটনা"
     best_label, best_hits = "", 0
     for key, info in TOPICS.items():
         hits = sum(1 for w in info["words"] if w in text)
@@ -309,7 +331,7 @@ def resolve_card_tag(cfg, a):
         if best_label == "অর্থনীতি ও বাজার":
             return "অর্থনীতি"
         if best_label == "অপরাধ ও দুর্ঘটনা":
-            return "অপরাধ"
+            return "দুর্ঘটনা" if any(w in text for w in ("দুর্ঘটনা", "ট্রেন", "রেল", "আগুন", "অগ্নিকাণ্ড", "accident", "crash", "fire")) else "অপরাধ"
         if best_label == "টেক ও গ্যাজেট":
             return "প্রযুক্তি"
         return best_label

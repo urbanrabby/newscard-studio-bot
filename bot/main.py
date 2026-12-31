@@ -18,6 +18,7 @@ def mode():
 
 def clean_desc(desc, title, max_chars=220):
     d = re.sub(r"<[^>]+>", " ", desc or "")
+    d = re.sub(r"এই খবরটি পডকাস্টে শুনুন[ঃ:।]?\s*", "", d)
     d = re.sub(r"\s+", " ", d).strip()
     if not d or "comprehensive up-to-date news coverage" in d.lower():
         return ""
