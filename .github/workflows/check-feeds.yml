@@ -3,6 +3,9 @@ name: ফিড পরীক্ষা (কোন সাইটে RSS চলছ�
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -14,3 +17,9 @@ jobs:
           python-version: "3.12"
       - run: pip install requests feedparser beautifulsoup4 lxml
       - run: python bot/main.py check-feeds
+      - name: ফিড স্ট্যাটাস সংরক্ষণ
+        run: |
+          git config user.name "newscard-studio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/feed_status.json || true
+          git diff --cached --quiet -- data/feed_status.json || (git commit -m "Update feed_status.json" -- data/feed_status.json && git pull --rebase -q && git push -q)

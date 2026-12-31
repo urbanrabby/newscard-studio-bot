@@ -209,5 +209,17 @@ class TestEditorialFeatures(unittest.TestCase):
         self.assertEqual(picked, "https://cdn.example.com/photos/clean-1200.jpg")
 
 
+    def test_recard_overrides_and_version(self):
+        import main as M
+        p = {"title": "পুরোনো শিরোনাম", "card_tag": "সর্বশেষ"}
+        ch = M.apply_recard_overrides(p, " নতুন ব্রেকিং শিরোনাম ", " খেলাধুলা ")
+        self.assertEqual(p["title"], "নতুন ব্রেকিং শিরোনাম")
+        self.assertEqual(p["card_tag"], "খেলাধুলা")
+        self.assertEqual(ch, ["শিরোনাম", "ট্যাগ"])
+        ver_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bot", "VERSION")
+        self.assertTrue(os.path.exists(ver_path))
+        self.assertRegex(open(ver_path, encoding="utf-8").read().strip(), r"^\d+\.\d+\.\d+$")
+
+
 if __name__ == "__main__":
     unittest.main()

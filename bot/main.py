@@ -598,6 +598,19 @@ def cmd_telegram_test():
         sys.exit(1)
 
 
+def apply_recard_overrides(p, headline="", tag=""):
+    changed = []
+    h = (headline or "").strip()[:200]
+    t = (tag or "").strip()[:40]
+    if h:
+        p["title"] = h
+        changed.append("শিরোনাম")
+    if t:
+        p["card_tag"] = t
+        changed.append("ট্যাগ")
+    return changed
+
+
 def cmd_recard():
     cfg, state = C.load_config(), C.load_state()
     num = os.environ.get("ISSUE_NUMBER", "").strip()
@@ -605,6 +618,9 @@ def cmd_recard():
     if not p:
         print("এই Issue অপেক্ষমাণ তালিকায় নেই।")
         sys.exit(1)
+    headline_ov = os.environ.get("HEADLINE_OVERRIDE", "").strip()
+    tag_ov = os.environ.get("TAG_OVERRIDE", "").strip()
+    changed = apply_recard_overrides(p, headline_ov, tag_ov)
     CB.pull()
     custom_path = os.path.join(CB.CARDS, "custom-%s.jpg" % num)
     src_path = custom_path if os.path.exists(custom_path) else (os.path.join(CB.CARDS, p["raw_file"]) if p.get("raw_file") else "")
@@ -622,10 +638,12 @@ def cmd_recard():
         shutil.copy(custom_path, os.path.join(CB.CARDS, new_raw))
         p["raw_file"] = new_raw
         os.remove(custom_path)
+        changed.insert(0, "ছবি/ক্রপ")
     CB.push(_keep_files(state["pending"]))
     C.save_state(state)
-    gh.comment(num, "✨ নতুন ছবি/ক্রপ দিয়ে কার্ডটি আপডেট হয়েছে।")
-    print("কার্ড আপডেট হয়েছে:", p["file"])
+    what = ", ".join(changed) if changed else "কার্ড"
+    gh.comment(num, "✨ নতুন %s দিয়ে কার্ডটি আপডেট হয়েছে।" % what)
+    print("কার্ড আপডেট হয়েছে:", p["file"], what)
 
 
 def _why(t):
@@ -638,17 +656,32 @@ def cmd_check_feeds():
     cfg = C.load_config()
     rows = ["| সাইট | ফল | আইটেম | ছবিসহ | সর্বশেষ | কাজ করা URL / ত্রুটি |", "|---|---|---|---|---|---|"]
     ok = bad = 0
+    status_map = {}
     for src in cfg["sources"]:
         items, tries = S.fetch_source(src, scrape_max=cfg.get("scrape_max_articles", 12))
         good = next((t for t in tries if t["items"]), None)
         if good:
             ok += 1
-            how = "✅ চলছে" if good.get("mode") != "scrape" else "🟡 RSS নেই, ওয়েবসাইট থেকে"
+            is_scrape = good.get("mode") == "scrape"
+            how = "✅ চলছে" if not is_scrape else "🟡 RSS নেই, ওয়েবসাইট থেকে"
+            status_map[src["id"]] = {
+                "status": "scrape" if is_scrape else "ok",
+                "items": good["items"],
+                "with_image": good.get("with_image", 0),
+                "newest": (good.get("newest") or "")[:16],
+            }
             rows.append(("| %s | " % src["name"]) + how + (" | %d | %d | %s | %s |" % (good["items"], good.get("with_image", 0), (good.get("newest") or "-")[:16], good["url"])))
         else:
             bad += 1
             why = "; ".join(_why(t) for t in tries)
+            status_map[src["id"]] = {"status": "fail", "items": 0, "with_image": 0, "newest": "", "note": why[:140]}
             rows.append("| %s | ❌ পাওয়া যায়নি | 0 | 0 | - | %s |" % (src["name"], why))
+    try:
+        os.makedirs(os.path.join(C.ROOT, "data"), exist_ok=True)
+        with open(os.path.join(C.ROOT, "data", "feed_status.json"), "w", encoding="utf-8") as f:
+            json.dump({"updated_at": C.now_utc().isoformat(), "ok": ok, "bad": bad, "sources": status_map}, f, ensure_ascii=False, indent=2)
+    except Exception as ex:
+        print("feed_status.json লেখা যায়নি:", ex)
     out = "## ফিড পরীক্ষা (GitHub-এর সার্ভার থেকে)\n\n✅ %d টি চলছে, ❌ %d টি চলছে না\n\n%s\n" % (ok, bad, "\n".join(rows))
     print(out)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
