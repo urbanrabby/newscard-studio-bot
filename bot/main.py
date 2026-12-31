@@ -31,8 +31,36 @@ def clean_desc(desc, title, max_chars=220):
     return d
 
 
+def strip_hl_markers(text):
+    """কার্ডের [[শব্দ]] হাইলাইট চিহ্ন মুছে পরিষ্কার টেক্সট দেয় (ক্যাপশন/শিরোনামে ব্যবহার)।"""
+    return re.sub(r"\[\[([^\]]+)\]\]", r"\1", text or "").strip()
+
+
+def due_scheduled_issues(state, now_dt=None):
+    """যেসব অপেক্ষমাণ কার্ডের scheduled_at সময় হয়ে গেছে তাদের Issue নম্বরগুলো দেয়।"""
+    now_dt = now_dt or C.now_utc()
+    out = []
+    for num, p in (state.get("pending") or {}).items():
+        raw = (p.get("scheduled_at") or "").strip()
+        if not raw:
+            continue
+        try:
+            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            if dt <= now_dt:
+                out.append(str(num))
+        except ValueError:
+            continue
+    return out
+
+
 def caption(cfg, a):
-    return ED.build_caption(cfg, a)
+    clean = dict(a)
+    for k in ("title", "_card_title"):
+        if clean.get(k):
+            clean[k] = strip_hl_markers(clean[k])
+    return ED.build_caption(cfg, clean)
 
 
 def _extract_caption_from_body(body):
@@ -178,7 +206,7 @@ def issue_body(cfg, a, fname, safety_info=None):
 
 
 def post_now(cfg, a, jpeg, custom_caption=None):
-    cap = (custom_caption or "").strip() or caption(cfg, a)
+    cap = strip_hl_markers((custom_caption or "").strip() or caption(cfg, a))
     post_id, _ = fb.post_photo(cfg, jpeg, cap)
     comment_note = ""
     if cfg.get("link_placement", "none") == "comment" and a.get("link"):
@@ -229,7 +257,7 @@ def _review_one(cfg, state, num, action):
             gh.remove_label(num, "approve")
             return False, msg
         d["posted"] += 1
-        state["posted"].append({"title": p["title"], "link": p["link"], "source": p["source"], "post": str(pid), "at": C.now_utc().isoformat()})
+        state["posted"].append({"title": strip_hl_markers(p["title"]), "link": p.get("link", ""), "source": p["source"], "post": str(pid), "at": C.now_utc().isoformat()})
         state["pending"].pop(str(num))
         url = fb.post_url(pid)
         gh.comment(num, "✅ পোস্ট হয়েছে: " + url + cnote)
@@ -261,7 +289,19 @@ def cmd_prepare():
     gh.ensure_labels()
     # Telegram থেকে চাপা Approve/Reject বাটন আগে প্রসেস করা
     tg_done = _process_telegram_actions(cfg, state)
-    if tg_done:
+    # নির্ধারিত সময়ের শিডিউল করা কার্ডগুলো পোস্ট করা
+    sched_done = 0
+    for snum in due_scheduled_issues(state):
+        ok, snote = _review_one(cfg, state, snum, "approve")
+        print("শিডিউল পোস্ট #%s:" % snum, snote)
+        if ok:
+            sched_done += 1
+            if TG.is_configured():
+                try:
+                    TG.send_text("⏰ শিডিউল পোস্ট সম্পন্ন: " + snote)
+                except Exception:
+                    pass
+    if tg_done or sched_done:
         CB.push(_keep_files(state["pending"]))
     # মেয়াদ পেরোনো অপেক্ষমাণ কার্ড বাদ
     exp = C.now_utc() - timedelta(hours=cfg["pending_expire_hours"])
@@ -646,6 +686,123 @@ def cmd_recard():
     print("কার্ড আপডেট হয়েছে:", p["file"], what)
 
 
+def cmd_schedule():
+    state = C.load_state()
+    num = os.environ.get("ISSUE_NUMBER", "").strip()
+    sched = (os.environ.get("SCHEDULED_AT") or "").strip()
+    p = state["pending"].get(num)
+    if not p:
+        print("এই Issue অপেক্ষমাণ তালিকায় নেই।")
+        sys.exit(1)
+    gh.ensure_labels()
+    if sched.lower() in ("clear", "none", ""):
+        p.pop("scheduled_at", None)
+        try:
+            gh.remove_label(num, "scheduled")
+        except Exception:
+            pass
+        gh.comment(num, "❌ শিডিউল বাতিল করা হয়েছে।")
+        print("শিডিউল বাতিল:", num)
+    else:
+        dt = datetime.fromisoformat(sched.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        p["scheduled_at"] = dt.astimezone(timezone.utc).isoformat()
+        try:
+            gh.add_label(num, "scheduled")
+        except Exception:
+            pass
+        bd_str = dt.astimezone(C.DHAKA).strftime("%Y-%m-%d %I:%M %p")
+        gh.comment(num, "⏰ শিডিউল সেট হয়েছে: %s (বাংলাদেশ সময়)" % bd_str)
+        print("শিডিউল সেট:", num, p["scheduled_at"])
+    C.save_state(state)
+
+
+def cmd_custom_card():
+    """নিজস্ব শিরোনাম/ট্যাগ/ঐচ্ছিক ছবি দিয়ে কাস্টম কার্ড বানায় (অনুমোদন বা সরাসরি পোস্ট)।"""
+    cfg, state = C.load_config(), C.load_state()
+    headline = (os.environ.get("HEADLINE") or "").strip()[:200]
+    if not headline:
+        print("শিরোনাম দেওয়া হয়নি।")
+        sys.exit(1)
+    plain_title = strip_hl_markers(headline)
+    tag = (os.environ.get("CARD_TAG") or "").strip()[:40] or "ব্রেকিং"
+    src_name = (os.environ.get("SOURCE_NAME") or "").strip()[:60] or (cfg.get("site_text") or "বিশেষ সংবাদ")
+    cap_in = strip_hl_markers((os.environ.get("CAPTION_TEXT") or "").strip())
+    post_immediately = (os.environ.get("POST_NOW") or "false").strip().lower() == "true"
+
+    CB.pull()
+    gh.ensure_labels()
+    tmpdir = tempfile.mkdtemp()
+    img_path = None
+    raw_picked = (os.environ.get("IMAGE_FILE") or "").strip()
+    picked_name = os.path.basename(raw_picked) if raw_picked and "/" not in raw_picked and "\\" not in raw_picked and ".." not in raw_picked else ""
+    if picked_name and os.path.exists(os.path.join(CB.CARDS, picked_name)):
+        img_path = os.path.join(tmpdir, "custom" + (os.path.splitext(picked_name)[1] or ".jpg"))
+        shutil.copy(os.path.join(CB.CARDS, picked_name), img_path)
+
+    date_iso = C.dhaka_today()
+    from render import Renderer, SkipArticle
+    rcfg = dict(cfg, min_image_width=min(cfg.get("min_image_width", 500), 200))
+    with Renderer(rcfg) as R:
+        try:
+            jpeg = R.card(headline, src_name, date_iso, img_path, card_tag=tag)
+        except SkipArticle:
+            img_path = None
+            jpeg = R.card(headline, src_name, date_iso, None, card_tag=tag)
+
+    cap_parts = [plain_title]
+    if cap_in and cap_in != plain_title:
+        cap_parts = [cap_in]
+    elif cfg.get("hashtags"):
+        cap_parts.append(cfg["hashtags"].strip())
+    final_cap = "\n\n".join(x for x in cap_parts if x).strip()
+
+    a = {"title": plain_title, "_card_title": plain_title, "source": src_name, "link": "", "_date": date_iso, "_card_tag": tag}
+    d = C.day(state)
+    if post_immediately:
+        pid, cnote = post_now(cfg, a, jpeg, final_cap)
+        d["cards"] += 1; d["posted"] += 1
+        state["posted"].append({"title": plain_title, "link": "", "source": src_name, "post": str(pid), "at": C.now_utc().isoformat()})
+        C.save_state(state)
+        print("কাস্টম কার্ড পোস্ট হয়েছে:", fb.post_url(pid) + cnote)
+        if TG.is_configured():
+            try:
+                TG.send_text("✅ কাস্টম কার্ড পোস্ট হয়েছে: %s\n%s" % (plain_title, fb.post_url(pid)))
+            except Exception:
+                pass
+        return
+
+    fname = "%s-%d.jpg" % (C.dhaka_today(), int(time.time() * 1000) % 10**9)
+    with open(os.path.join(CB.CARDS, fname), "wb") as f:
+        f.write(jpeg)
+    raw_fname = ""
+    if img_path and os.path.exists(img_path):
+        ext = os.path.splitext(img_path)[1].lower() or ".jpg"
+        raw_fname = "raw-" + os.path.splitext(fname)[0] + ext
+        try:
+            shutil.copy(img_path, os.path.join(CB.CARDS, raw_fname))
+        except OSError:
+            raw_fname = ""
+    extra = [fname] + ([raw_fname] if raw_fname else [])
+    CB.push(_keep_files(state["pending"], extra))
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    img_url = "https://github.com/%s/blob/cards/cards/%s?raw=true" % (repo, fname)
+    body = ("![কার্ড](%s)\n\n**সূত্র:** %s  \n**ট্যাগ:** %s\n\n"
+            "**Facebook-এ যে লেখা যাবে:**\n```\n%s\n```\n\n"
+            "---\n✅ পোস্ট করতে ডানের **Labels** থেকে `approve` দিন।  \n❌ বাদ দিতে `reject` দিন।") % (img_url, src_name, tag, final_cap)
+    num = gh.create_issue("[অনুমোদন] " + plain_title[:80], body)
+    state["pending"][str(num)] = {"title": headline, "link": "", "source": src_name, "description": "", "date": date_iso, "card_tag": tag, "file": fname, "raw_file": raw_fname, "safety": None, "created": C.now_utc().isoformat()}
+    d["cards"] += 1
+    C.save_state(state)
+    print("কাস্টম কার্ড Issue #%s তৈরি হয়েছে।" % num)
+    if TG.is_configured():
+        try:
+            TG.notify_card(num, jpeg, plain_title, src_name, "", 100, "কাস্টম কার্ড", None, final_cap)
+        except Exception:
+            pass
+
+
 def _why(t):
     if t.get("mode") == "scrape":
         return "ওয়েবসাইট স্ক্র্যাপ → HTTP %s, লিংক %s, তারিখ ছাড়া বাদ %s" % (t["status"] or t["error"] or "-", t.get("links", 0), t.get("undated", 0))
@@ -759,6 +916,8 @@ if __name__ == "__main__":
     if c == "prepare": cmd_prepare()
     elif c == "review": cmd_review()
     elif c == "recard": cmd_recard()
+    elif c == "schedule": cmd_schedule()
+    elif c == "custom-card": cmd_custom_card()
     elif c == "make-one": cmd_make_one()
     elif c == "telegram-poll": cmd_telegram_poll()
     elif c == "telegram-test": cmd_telegram_test()

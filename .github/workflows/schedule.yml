@@ -1,0 +1,44 @@
+name: পোস্ট শিডিউল সেট / বাতিল
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Issue নম্বর"
+        required: true
+        type: string
+      scheduled_at:
+        description: "ISO UTC সময় অথবা clear"
+        required: true
+        type: string
+
+concurrency:
+  group: bot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: শিডিউল সংরক্ষণ
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.inputs.issue_number }}
+          SCHEDULED_AT: ${{ github.event.inputs.scheduled_at }}
+        run: python bot/main.py schedule
+      - name: স্টেট সংরক্ষণ
+        run: |
+          git config user.name "newscard-studio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/state.json
+          git diff --cached --quiet -- data/state.json || (git commit -m "state" -- data/state.json && git pull --rebase -q && git push -q)

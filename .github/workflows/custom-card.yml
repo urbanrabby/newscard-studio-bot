@@ -1,0 +1,77 @@
+name: কাস্টম কার্ড বানানো (নিজস্ব পোস্ট)
+
+on:
+  workflow_dispatch:
+    inputs:
+      headline:
+        description: "কার্ডের শিরোনাম (হাইলাইট শব্দে [[শব্দ]] ব্যবহার করতে পারেন)"
+        required: true
+        type: string
+      card_tag:
+        description: "ট্যাগ (যেমন: ব্রেকিং)"
+        required: false
+        type: string
+      source:
+        description: "সূত্র / লেবেল"
+        required: false
+        type: string
+      caption:
+        description: "Facebook ক্যাপশন (ঐচ্ছিক)"
+        required: false
+        type: string
+      image_file:
+        description: "cards ব্র্যাঞ্চে আপলোড করা ছবির নাম (ঐচ্ছিক)"
+        required: false
+        type: string
+      post_now:
+        description: "true দিলে সরাসরি Facebook-এ পোস্ট হবে"
+        required: false
+        type: string
+        default: "false"
+
+concurrency:
+  group: bot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  custom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - run: python -m playwright install --with-deps chromium
+      - name: কাস্টম কার্ড তৈরি
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          HEADLINE: ${{ github.event.inputs.headline }}
+          CARD_TAG: ${{ github.event.inputs.card_tag }}
+          SOURCE_NAME: ${{ github.event.inputs.source }}
+          CAPTION_TEXT: ${{ github.event.inputs.caption }}
+          IMAGE_FILE: ${{ github.event.inputs.image_file }}
+          POST_NOW: ${{ github.event.inputs.post_now }}
+        run: python bot/main.py custom-card
+      - name: স্টেট সংরক্ষণ
+        run: |
+          git config user.name "newscard-studio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git reset -q HEAD -- cards || true
+          rm -rf cards
+          git add data/state.json
+          git diff --cached --quiet -- data/state.json || (git commit -m "state" -- data/state.json && git pull --rebase -q && git push -q)

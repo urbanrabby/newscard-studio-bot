@@ -16,9 +16,14 @@ def ensure_labels():
     for name, color, desc in [("approve", "2da44e", "এটি দিলে কার্ড Facebook পেজে পোস্ট হবে"),
                               ("reject", "cf222e", "এটি দিলে কার্ড বাদ যাবে"),
                               ("posted", "8250df", "পোস্ট হয়ে গেছে"),
-                              ("safety-review", "d97706", "সংবেদনশীল খবর — মানুষের যাচাই প্রয়োজন")]:
+                              ("safety-review", "d97706", "সংবেদনশীল খবর — মানুষের যাচাই প্রয়োজন"),
+                              ("scheduled", "1d4ed8", "নির্দিষ্ট সময়ে পোস্টের জন্য শিডিউল করা")]:
         requests.post("%s/repos/%s/labels" % (API(), repo()), headers=_h(),
                       json={"name": name, "color": color, "description": desc}, timeout=30)  # আগে থেকে থাকলে 422, সমস্যা নেই
+
+
+def add_label(num, name):
+    requests.post("%s/repos/%s/issues/%s/labels" % (API(), repo(), num), headers=_h(), json={"labels": [name]}, timeout=30)
 
 
 def create_issue(title, body, labels=None):

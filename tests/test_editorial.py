@@ -221,5 +221,18 @@ class TestEditorialFeatures(unittest.TestCase):
         self.assertRegex(open(ver_path, encoding="utf-8").read().strip(), r"^\d+\.\d+\.\d+$")
 
 
+    def test_highlight_markers_and_due_scheduler(self):
+        from datetime import datetime, timezone
+        import main as M
+        self.assertEqual(M.strip_hl_markers("বাংলাদেশের [[বড় জয়]] এসেছে"), "বাংলাদেশের বড় জয় এসেছে")
+        now = datetime(2026, 12, 31, 15, 0, tzinfo=timezone.utc)
+        st = {"pending": {
+            "1": {"scheduled_at": "2026-12-31T14:30:00+00:00"},
+            "2": {"scheduled_at": "2026-12-31T18:00:00+00:00"},
+            "3": {},
+        }}
+        self.assertEqual(M.due_scheduled_issues(st, now), ["1"])
+
+
 if __name__ == "__main__":
     unittest.main()
