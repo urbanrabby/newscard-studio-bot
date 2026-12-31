@@ -1,0 +1,45 @@
+name: অনুমোদন বা বাতিল
+
+on:
+  issues:
+    types: [labeled]
+
+concurrency:
+  group: bot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  review:
+    if: github.event.label.name == 'approve' || github.event.label.name == 'reject'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install requests feedparser beautifulsoup4 lxml
+      - name: পোস্ট বা বাতিল
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          LABEL_NAME: ${{ github.event.label.name }}
+        run: python bot/main.py review
+      - name: স্টেট সংরক্ষণ
+        if: always()
+        run: |
+          git config user.name "news-card-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git reset -q HEAD -- cards || true
+          rm -rf cards
+          git add data/state.json
+          git diff --cached --quiet -- data/state.json || (git commit -m "state" -- data/state.json && git pull --rebase -q && git push -q)

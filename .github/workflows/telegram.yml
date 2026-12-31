@@ -1,0 +1,52 @@
+name: Telegram বট (সিঙ্ক / টেস্ট)
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "poll অথবা test"
+        required: false
+        default: "test"
+        type: string
+
+concurrency:
+  group: bot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  telegram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests feedparser beautifulsoup4 lxml
+      - name: Telegram কমান্ড চালানো
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TG_ACTION: ${{ github.event.inputs.action }}
+        run: |
+          if [ "$TG_ACTION" = "poll" ]; then
+            python bot/main.py telegram-poll
+          else
+            python bot/main.py telegram-test
+          fi
+      - name: স্টেট সংরক্ষণ
+        if: always()
+        run: |
+          git config user.name "news-card-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git reset -q HEAD -- cards || true
+          rm -rf cards
+          git add data/state.json
+          git diff --cached --quiet -- data/state.json || (git commit -m "state" -- data/state.json && git pull --rebase -q && git push -q)

@@ -1,0 +1,56 @@
+name: নির্বাচিত খবর থেকে কার্ড বানানো
+
+on:
+  workflow_dispatch:
+    inputs:
+      news_link:
+        description: "খবরের লিংক (local_feed.json থেকে)"
+        required: true
+        type: string
+      image_file:
+        description: "ঐচ্ছিক: cards ব্র্যাঞ্চে আপলোড করা ছবির নাম"
+        required: false
+        default: ""
+        type: string
+
+concurrency:
+  group: bot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - run: python -m playwright install --with-deps chromium
+      - name: নির্বাচিত খবর দিয়ে কার্ড বানানো
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NEWS_LINK: ${{ github.event.inputs.news_link }}
+          IMAGE_FILE: ${{ github.event.inputs.image_file }}
+        run: python bot/main.py make-one
+      - name: স্টেট সংরক্ষণ
+        run: |
+          git config user.name "news-card-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git reset -q HEAD -- cards || true
+          rm -rf cards
+          git add data/state.json
+          git diff --cached --quiet -- data/state.json || (git commit -m "state" -- data/state.json && git pull --rebase -q && git push -q)

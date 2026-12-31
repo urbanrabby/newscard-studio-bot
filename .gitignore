@@ -1,0 +1,4 @@
+cards/
+.cards_tmp/
+__pycache__/
+*.pyc

@@ -1,0 +1,534 @@
+{
+  "_help": "এই ফাইলের সেটিং বদলে সিস্টেমের আচরণ ঠিক করা যায়। বিস্তারিত SETUP-bn.md-তে।",
+  "category": "news",
+  "layout": 0,
+  "frame": 0,
+  "size": 1080,
+  "font": "Hind Siliguri",
+  "colors": [
+    "#7f0000",
+    "#ff1744",
+    "d"
+  ],
+  "site_text": "",
+  "logo_file": "logo.png",
+  "card_tag": "সর্বশেষ",
+  "auto_card_tag": true,
+  "max_posts_per_day": 12,
+  "max_cards_per_run": 5,
+  "max_age_hours": 12,
+  "per_source": 8,
+  "similar_title_ratio": 0.48,
+  "min_image_width": 500,
+  "allow_text_card": true,
+  "pending_expire_hours": 24,
+  "hashtags": "",
+  "include_description": true,
+  "description_max_chars": 220,
+  "link_placement": "none",
+  "smart_schedule": true,
+  "min_post_gap_minutes": 30,
+  "max_auto_per_run": 1,
+  "skip_low_value": true,
+  "min_viral_score": 25,
+  "smart_caption": true,
+  "smart_hashtags": true,
+  "ai_caption": true,
+  "ai_rewrite_headline": true,
+  "language_mode": "bn",
+  "safety_guard": true,
+  "blocked_words": [],
+  "graph_version": "",
+  "sources": [
+    {
+      "id": "prothomalo_en",
+      "name": "Prothom Alo English",
+      "type": "rss",
+      "urls": [
+        "https://en.prothomalo.com/feed/"
+      ],
+      "note": "RSS পাওয়া গেছে (media ট্যাগসহ)",
+      "pages": [
+        "https://en.prothomalo.com/"
+      ]
+    },
+    {
+      "id": "prothomalo",
+      "name": "প্রথম আলো",
+      "type": "rss",
+      "urls": [
+        "https://www.prothomalo.com/feed/",
+        "https://www.prothomalo.com/stories.rss"
+      ],
+      "note": "বাংলা সাইটের নিজস্ব RSS নিশ্চিত নয়, GitHub থেকে পরীক্ষা করুন",
+      "pages": [
+        "https://www.prothomalo.com/"
+      ]
+    },
+    {
+      "id": "ittefaq_en",
+      "name": "The Daily Ittefaq (English)",
+      "type": "rss",
+      "urls": [
+        "https://en.ittefaq.com.bd/feed/",
+        "https://news.google.com/rss/search?q=site:en.ittefaq.com.bd+when:1d&hl=en&gl=BD&ceid=BD:en"
+      ],
+      "note": "সরাসরি 403 হলে Google News RSS ব্যাকআপ",
+      "pages": [
+        "https://en.ittefaq.com.bd/"
+      ]
+    },
+    {
+      "id": "ittefaq",
+      "name": "ইত্তেফাক",
+      "type": "rss",
+      "urls": [
+        "https://www.ittefaq.com.bd/feed/",
+        "https://www.ittefaq.com.bd/rss/rss.xml",
+        "https://news.google.com/rss/search?q=site:ittefaq.com.bd+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "সরাসরি 403 হলে Google News RSS ব্যাকআপ",
+      "pages": [
+        "https://www.ittefaq.com.bd/"
+      ]
+    },
+    {
+      "id": "samakal",
+      "name": "সমকাল",
+      "type": "rss",
+      "urls": [
+        "https://samakal.com/rss.xml",
+        "https://samakal.com/feed",
+        "https://news.google.com/rss/search?q=site:samakal.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "সরাসরি 403 হলে Google News RSS ব্যাকআপ",
+      "pages": [
+        "https://samakal.com/"
+      ]
+    },
+    {
+      "id": "bdpratidin",
+      "name": "বাংলাদেশ প্রতিদিন",
+      "type": "rss",
+      "urls": [
+        "https://www.bd-pratidin.com/rss.xml",
+        "https://www.bd-pratidin.com/feed",
+        "https://news.google.com/rss/search?q=site:bd-pratidin.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "সরাসরি 403 হলে Google News RSS ব্যাকআপ",
+      "pages": [
+        "https://www.bd-pratidin.com/"
+      ]
+    },
+    {
+      "id": "kalerkantho",
+      "name": "কালের কণ্ঠ",
+      "type": "rss",
+      "urls": [
+        "https://www.kalerkantho.com/rss.xml",
+        "https://www.kalerkantho.com/feed",
+        "https://news.google.com/rss/search?q=site:kalerkantho.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "সরাসরি 403 হলে Google News RSS ব্যাকআপ",
+      "pages": [
+        "https://www.kalerkantho.com/"
+      ]
+    },
+    {
+      "id": "jugantor",
+      "name": "যুগান্তর",
+      "type": "rss",
+      "urls": [
+        "https://www.jugantor.com/feed/rss.xml",
+        "https://www.jugantor.com/rss.xml",
+        "https://www.jugantor.com/feed",
+        "https://news.google.com/rss/search?q=site:jugantor.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "সরাসরি 403 হলে Google News RSS ব্যাকআপ",
+      "pages": [
+        "https://www.jugantor.com/"
+      ]
+    },
+    {
+      "id": "dailystar",
+      "name": "The Daily Star",
+      "type": "rss",
+      "urls": [
+        "https://news.google.com/rss/search?q=site:thedailystar.net+when:1d&hl=en&gl=BD&ceid=BD:en",
+        "https://www.thedailystar.net/frontpage/rss.xml"
+      ],
+      "note": "সরাসরি RSS পুরোনো, তাই Google News RSS প্রথমে",
+      "pages": [
+        "https://www.thedailystar.net/"
+      ]
+    },
+    {
+      "id": "dhakatribune",
+      "name": "Dhaka Tribune",
+      "type": "rss",
+      "urls": [
+        "https://www.dhakatribune.com/feed/",
+        "https://www.dhakatribune.com/feed/bangladesh",
+        "https://news.google.com/rss/search?q=site:dhakatribune.com+when:1d&hl=en&gl=BD&ceid=BD:en"
+      ],
+      "note": "সরাসরি 403 হলে Google News RSS ব্যাকআপ",
+      "pages": [
+        "https://www.dhakatribune.com/"
+      ]
+    },
+    {
+      "id": "bdnews24",
+      "name": "bdnews24",
+      "type": "rss",
+      "urls": [
+        "https://bangla.bdnews24.com/?widgetName=rssfeed&widgetId=1151&getXmlFeed=true",
+        "https://bdnews24.com/rssfeed"
+      ],
+      "note": "RSS নিশ্চিত নয়",
+      "pages": [
+        "https://bangla.bdnews24.com/"
+      ]
+    },
+    {
+      "id": "dhakapost",
+      "name": "ঢাকা পোস্ট",
+      "type": "rss",
+      "urls": [
+        "https://www.dhakapost.com/rss/rss.xml",
+        "https://www.dhakapost.com/feed"
+      ],
+      "note": "RSS নিশ্চিত নয়",
+      "pages": [
+        "https://www.dhakapost.com/"
+      ]
+    },
+    {
+      "id": "jagonews",
+      "name": "জাগো নিউজ",
+      "type": "rss",
+      "urls": [
+        "https://www.jagonews24.com/rss/rss.xml"
+      ],
+      "note": "তৃতীয় পক্ষের তালিকায় আছে",
+      "pages": [
+        "https://www.jagonews24.com/"
+      ]
+    },
+    {
+      "id": "banglatribune",
+      "name": "বাংলা ট্রিবিউন",
+      "type": "rss",
+      "urls": [
+        "https://www.banglatribune.com/feed",
+        "https://www.banglatribune.com/feed/",
+        "https://news.google.com/rss/search?q=site:banglatribune.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "সরাসরি 403 হলে Google News RSS ব্যাকআপ",
+      "pages": [
+        "https://www.banglatribune.com/"
+      ]
+    },
+    {
+      "id": "banglanews24",
+      "name": "বাংলানিউজ২৪",
+      "type": "rss",
+      "urls": [
+        "https://www.banglanews24.com/rss/rss.xml",
+        "https://www.banglanews24.com/rss.xml",
+        "https://news.google.com/rss/search?q=site:banglanews24.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "সরাসরি 403 হলে Google News RSS ব্যাকআপ",
+      "pages": [
+        "https://www.banglanews24.com/"
+      ]
+    },
+    {
+      "id": "ntvbd",
+      "name": "NTV News",
+      "type": "rss",
+      "urls": [
+        "https://news.google.com/rss/search?q=site:ntvbd.com+when:1d&hl=bn&gl=BD&ceid=BD:bn",
+        "https://www.ntvbd.com/rss.xml"
+      ],
+      "note": "সরাসরি RSS পুরোনো, তাই Google News RSS প্রথমে",
+      "pages": [
+        "https://www.ntvbd.com/"
+      ]
+    },
+    {
+      "id": "somoynews",
+      "name": "সময় টিভি",
+      "type": "rss",
+      "urls": [
+        "https://www.somoynews.tv/feed",
+        "https://news.google.com/rss/search?q=site:somoynews.tv+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "টিভি চ্যানেল",
+      "pages": [
+        "https://www.somoynews.tv/"
+      ]
+    },
+    {
+      "id": "jamunatv",
+      "name": "যমুনা টিভি",
+      "type": "rss",
+      "urls": [
+        "https://www.jamuna.tv/feed",
+        "https://news.google.com/rss/search?q=site:jamuna.tv+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "টিভি চ্যানেল",
+      "pages": [
+        "https://www.jamuna.tv/"
+      ]
+    },
+    {
+      "id": "channeli",
+      "name": "চ্যানেল আই",
+      "type": "rss",
+      "urls": [
+        "https://www.channelionline.com/feed/",
+        "https://news.google.com/rss/search?q=site:channelionline.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "টিভি চ্যানেল",
+      "pages": [
+        "https://www.channelionline.com/"
+      ]
+    },
+    {
+      "id": "ekattortv",
+      "name": "একাত্তর টিভি",
+      "type": "rss",
+      "urls": [
+        "https://ekattor.tv/rss.xml",
+        "https://news.google.com/rss/search?q=site:ekattor.tv+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "টিভি চ্যানেল",
+      "pages": [
+        "https://ekattor.tv/"
+      ]
+    },
+    {
+      "id": "dbcnews",
+      "name": "ডিবিসি নিউজ",
+      "type": "rss",
+      "urls": [
+        "https://dbcnews.tv/feed",
+        "https://news.google.com/rss/search?q=site:dbcnews.tv+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "টিভি চ্যানেল",
+      "pages": [
+        "https://dbcnews.tv/"
+      ]
+    },
+    {
+      "id": "itvbd",
+      "name": "ইনডিপেনডেন্ট টিভি",
+      "type": "rss",
+      "urls": [
+        "https://www.itvbd.com/rss.xml",
+        "https://news.google.com/rss/search?q=site:itvbd.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "টিভি চ্যানেল",
+      "pages": [
+        "https://www.itvbd.com/"
+      ]
+    },
+    {
+      "id": "channel24",
+      "name": "চ্যানেল ২৪",
+      "type": "rss",
+      "urls": [
+        "https://www.channel24bd.tv/rss.xml",
+        "https://news.google.com/rss/search?q=site:channel24bd.tv+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "টিভি চ্যানেল",
+      "pages": [
+        "https://www.channel24bd.tv/"
+      ]
+    },
+    {
+      "id": "rtvonline",
+      "name": "আরটিভি অনলাইন",
+      "type": "rss",
+      "urls": [
+        "https://www.rtvonline.com/rss.xml",
+        "https://news.google.com/rss/search?q=site:rtvonline.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "টিভি চ্যানেল",
+      "pages": [
+        "https://www.rtvonline.com/"
+      ]
+    },
+    {
+      "id": "ekhontv",
+      "name": "এখন টিভি",
+      "type": "rss",
+      "urls": [
+        "https://ekhon.tv/feed",
+        "https://news.google.com/rss/search?q=site:ekhon.tv+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "টিভি চ্যানেল",
+      "pages": [
+        "https://ekhon.tv/"
+      ]
+    },
+    {
+      "id": "atnnews",
+      "name": "ATN News",
+      "type": "rss",
+      "urls": [
+        "https://atnnewstv.com/feed",
+        "https://news.google.com/rss/search?q=site:atnnewstv.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "টিভি চ্যানেল",
+      "pages": [
+        "https://atnnewstv.com/"
+      ]
+    },
+    {
+      "id": "bbcbangla",
+      "name": "বিবিসি বাংলা",
+      "type": "rss",
+      "urls": [
+        "https://feeds.bbci.co.uk/bengali/rss.xml",
+        "https://news.google.com/rss/search?q=site:bbc.com/bengali+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "আন্তর্জাতিক বাংলা (অফিশিয়াল RSS)",
+      "pages": [
+        "https://www.bbc.com/bengali"
+      ]
+    },
+    {
+      "id": "dwbangla",
+      "name": "DW বাংলা",
+      "type": "rss",
+      "urls": [
+        "https://rss.dw.com/xml/rss-bn-all",
+        "https://news.google.com/rss/search?q=site:dw.com/bn+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "আন্তর্জাতিক বাংলা (অফিশিয়াল RSS)",
+      "pages": [
+        "https://www.dw.com/bn/"
+      ]
+    },
+    {
+      "id": "tbsbangla",
+      "name": "TBS বাংলা",
+      "type": "rss",
+      "urls": [
+        "https://news.google.com/rss/search?q=site:tbsnews.net/bangla+when:1d&hl=bn&gl=BD&ceid=BD:bn",
+        "https://www.tbsnews.net/bangla/rss.xml"
+      ],
+      "note": "সরাসরি RSS পুরোনো, তাই Google News RSS প্রথমে",
+      "pages": [
+        "https://www.tbsnews.net/bangla"
+      ]
+    },
+    {
+      "id": "bonikbarta",
+      "name": "বণিক বার্তা",
+      "type": "rss",
+      "urls": [
+        "https://bonikbarta.com/feed",
+        "https://news.google.com/rss/search?q=site:bonikbarta.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "অর্থনীতি ও দৈনিক",
+      "pages": [
+        "https://bonikbarta.com/"
+      ]
+    },
+    {
+      "id": "mzamin",
+      "name": "মানবজমিন",
+      "type": "rss",
+      "urls": [
+        "https://mzamin.com/rss.xml",
+        "https://news.google.com/rss/search?q=site:mzamin.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "দৈনিক পত্রিকা",
+      "pages": [
+        "https://mzamin.com/"
+      ]
+    },
+    {
+      "id": "nayadiganta",
+      "name": "নয়াদিগন্ত",
+      "type": "rss",
+      "urls": [
+        "https://www.dailynayadiganta.com/rss.xml",
+        "https://news.google.com/rss/search?q=site:dailynayadiganta.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "দৈনিক পত্রিকা",
+      "pages": [
+        "https://www.dailynayadiganta.com/"
+      ]
+    },
+    {
+      "id": "deshrupantor",
+      "name": "দেশ রূপান্তর",
+      "type": "rss",
+      "urls": [
+        "https://www.deshrupantor.com/rss.xml",
+        "https://news.google.com/rss/search?q=site:deshrupantor.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "দৈনিক পত্রিকা",
+      "pages": [
+        "https://www.deshrupantor.com/"
+      ]
+    },
+    {
+      "id": "ajkerpatrika",
+      "name": "আজকের পত্রিকা",
+      "type": "rss",
+      "urls": [
+        "https://www.ajkerpatrika.com/rss.xml",
+        "https://news.google.com/rss/search?q=site:ajkerpatrika.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "দৈনিক পত্রিকা",
+      "pages": [
+        "https://www.ajkerpatrika.com/"
+      ]
+    },
+    {
+      "id": "inqilab",
+      "name": "ইনকিলাব",
+      "type": "rss",
+      "urls": [
+        "https://dailyinqilab.com/rss.xml",
+        "https://news.google.com/rss/search?q=site:dailyinqilab.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "দৈনিক পত্রিকা",
+      "pages": [
+        "https://dailyinqilab.com/"
+      ]
+    },
+    {
+      "id": "sarabangla",
+      "name": "সারাবাংলা",
+      "type": "rss",
+      "urls": [
+        "https://sarabangla.net/feed/",
+        "https://news.google.com/rss/search?q=site:sarabangla.net+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "অনলাইন পোর্টাল",
+      "pages": [
+        "https://sarabangla.net/"
+      ]
+    },
+    {
+      "id": "risingbd",
+      "name": "রাইজিংবিডি",
+      "type": "rss",
+      "urls": [
+        "https://www.risingbd.com/rss/rss.xml",
+        "https://news.google.com/rss/search?q=site:risingbd.com+when:1d&hl=bn&gl=BD&ceid=BD:bn"
+      ],
+      "note": "অনলাইন পোর্টাল",
+      "pages": [
+        "https://www.risingbd.com/"
+      ]
+    }
+  ],
+  "disabled_sources": [],
+  "scrape_max_articles": 12
+}

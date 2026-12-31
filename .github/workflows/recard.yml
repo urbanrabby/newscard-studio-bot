@@ -1,0 +1,47 @@
+name: কার্ড পুনরায় বানানো (ক্রপ / ছবি বদল)
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Issue নম্বর"
+        required: true
+        type: string
+
+concurrency:
+  group: bot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  recard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - run: python -m playwright install --with-deps chromium
+      - name: কার্ড পুনরায় বানানো
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.inputs.issue_number }}
+        run: python bot/main.py recard
+      - name: স্টেট সংরক্ষণ
+        run: |
+          git config user.name "news-card-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git reset -q HEAD -- cards || true
+          rm -rf cards
+          git add data/state.json
+          git diff --cached --quiet -- data/state.json || (git commit -m "state" -- data/state.json && git pull --rebase -q && git push -q)
