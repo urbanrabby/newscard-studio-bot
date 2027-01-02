@@ -5,23 +5,11 @@
    "posted": 0
   },
   "2027-01-02": {
-   "cards": 5,
+   "cards": 10,
    "posted": 0
   }
  },
  "pending": {
-  "1": {
-   "card_tag": "অপরাধ",
-   "created": "2026-12-31T20:57:05.372249+00:00",
-   "date": "2027-01-01",
-   "description": "যশোরে কার্যক্রম নিষিদ্ধ আওয়ামী লীগের নেতাকর্মীদের সহিংসতার মধ্যে গুলিবিদ্ধ হয়ে জেলা গোয়েন্দা পুলিশের (ডিবি) উপপরিদর্শক (এসআই) বাবলা দাস নিহত হওয়ার ঘটনায় মামলা হয়েছে। ঘটনার চার দিন পর করা এ মামলায় শতাধিক ব্যক্তিকে আসামি…",
-   "file": "2027-01-01-750625371.jpg",
-   "link": "https://www.jagonews24.com/country/news/1196156",
-   "raw_file": "",
-   "safety": null,
-   "source": "জাগো নিউজ",
-   "title": "যশোরে এসআই বাবলা দাস হত্যায় মামলা, আসামি শতাধিক"
-  },
   "10": {
    "card_tag": "অপরাধ",
    "created": "2027-01-01T09:46:00.466155+00:00",
@@ -94,53 +82,68 @@
    "source": "সারাবাংলা",
    "title": "সৎ নেতৃত্ব ছাড়া দুর্নীতিমুক্ত ঢাকা গড়া সম্ভব নয়: শফিকুর রহমান"
   },
-  "2": {
-   "card_tag": "ঢাকা",
-   "created": "2026-12-31T20:57:06.933040+00:00",
-   "date": "2027-01-01",
-   "description": "কবি জসীমউদ্‌দীন হলের প্রাধ্যক্ষ জানান, মেহেদী দীর্ঘদিন ধরে মানসিকভাবে অবসাদগ্রস্ত ছিলেন।",
-   "file": "2027-01-01-750626933.jpg",
-   "link": "https://www.prothomalo.com/bangladesh/capital/88310quw9k",
-   "raw_file": "raw-2027-01-01-750626933.avif",
-   "safety": null,
-   "source": "প্রথম আলো",
-   "title": "ঢাকা বিশ্ববিদ্যালয়ের হলে ঝুলন্ত অবস্থায় শিক্ষার্থীকে উদ্ধার, হাসপাতালে নেওয়ার পর মৃত ঘোষণা"
+  "16": {
+   "card_tag": "অপরাধ",
+   "created": "2027-01-02T09:08:12.093130+00:00",
+   "date": "2027-01-02",
+   "description": "ঢাকা: গোপালগঞ্জে আইনশৃঙ্খলা বাহিনী নয়, বরং সন্ত্রাসীরাই অতিরিক্ত বলপ্রয়োগ করেছে বলে অভিযোগ করেছেন স্বরাষ্ট্রমন্ত্রী সালাহউদ্দিন আহমদ। তিনি জানিয়েছেন, দেশের ১০টি জেলায় বিশেষ অপারেশনে আছে। শনিবার (২ জানুয়ারি) দুপুরে ঢাকা…",
+   "file": "2027-01-02-880892092.jpg",
+   "link": "https://sarabangla.net/news/crime/post-1240225/",
+   "raw_file": "raw-2027-01-02-880892092.jpg",
+   "safety": [
+    "সহিংসতা ও গ্রাফিক",
+    "সন্ত্রাসী হামলা"
+   ],
+   "source": "সারাবাংলা",
+   "title": "‘গোপালগঞ্জে আইশৃঙ্খলা বাহিনী নয়, সন্ত্রাসীরাই অতিরিক্ত বলপ্রয়োগ করেছে’"
   },
-  "3": {
+  "17": {
    "card_tag": "দুর্ঘটনা",
-   "created": "2026-12-31T20:57:07.406072+00:00",
-   "date": "2027-01-01",
+   "created": "2027-01-02T09:08:12.724610+00:00",
+   "date": "2027-01-02",
    "description": "",
-   "file": "2027-01-01-750627407.jpg",
-   "link": "https://news.google.com/rss/articles/CBMipAVBVV95cUxOZFV0U1M1QzBUQzVFQXhzOG1HT1l4YzNKU2hnWkk2eVdPcFdXaFpEelB4S2tiZXFKZUdHRTc2REI1aE1ydUZmXzBtQTNwdG9yaTkwZE9nM3NIeWhNdUtVczVJMlFpUFFEOGhwS0NrOThPbm1FZ3BjcHFlOEF0b3lhQmJSbVRkb2Jvc1VURnJQUUpTT0JWS19WTXFXeFFXa2pPeUN3Wlhhd1RIelZLcWgtSE9tRTN5ZjFHWW5reVlFS1lyc2Z6MnB2SFNLV2FGLWFGR3VObUkxTUc4UDlpTDA3UEJrOVMyNjlWbEpqY0VSaDdGWkV0b2VpV0lYY19NUnk0SGRvcW44NWN5dmxXTXBKQ1dBblB0ajNkM2RzV3BOVmN4VEx5T0lFME54SDNvQVRaZi1WY3ZOVk13X1ppbkFkQmp2a1hCQ2t1WTN3Wkd3STRLQjJpYkp0d0RxVTBaLWpHbDFMZF9pbjdHamo2eFczMzNJYjl6SmlnMGpzRUhBaklZMGN4SE51ZVFzTEJmR0RQSndSS3M3bURHOWpabFh4dHNmSHBfUy10WjA4R1M4dFB1UUlWSFlYMlowdVJQZEZZMERuMnVXaHUwVjBzTzl1NXNWN1dmQlVZaklhQTd2akJtTHpIX2NqQTFSRldmckdHSm1zRnhlS1RtT2FBaGlzRjY5TnBwcXJ6ZHA4eF9GWEoxOTFIUVBRRW9nUFRuTWxzM0lIZ1dPU1pLdnVEYWlZTTlFbnloLUdIMHdVRl9OUDBNb0hybzZJZDdZN2FxcE9LYWhZalByVEptRjNpUmhnTExHamZfSjBwRjFiNmpBQ0cyY1N3eDFZdUF2UmFOX2dSNG5wYXVaaHB1dzUtcG9uYktKdTAxOXNlczNERWdRWUVTdDds?oc=5",
+   "file": "2027-01-02-880892725.jpg",
+   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1mUVpTUUk3eXl4WGg4ZFpqR29NSGROVHpwd2diUWtKRHItN1dhaFhUb0V2QmxBdkI2elk2Sl91UkFobWdEa1MycFZ6WHlNdw?oc=5",
    "raw_file": "",
    "safety": null,
-   "source": "মানবজমিন",
-   "title": "ব্রাহ্মণবাড়িয়ায় পাঁচ যানবাহনে ট্রেনের ধাক্কা নিহত ১, আহত ৫"
+   "source": "যমুনা টিভি",
+   "title": "বিদায়ী বছরে ৬৯৬৩ সড়ক দুর্ঘটনায় নিহত ৯২৬২, আহত ১৪৯৮৩"
   },
-  "4": {
-   "card_tag": "দেশজুড়ে",
-   "created": "2026-12-31T20:57:07.930326+00:00",
-   "date": "2027-01-01",
-   "description": "নোয়াখালীর সুবর্ণচরে মোটরসাইকেলের নিয়ন্ত্রণ হারিয়ে বৈদ্যুতিক খুঁটিতে ধাক্কা লেগে নুর ইসলাম রনি (১৫) নামের এক তরুণ নিহত হয়েছে। এ ঘটনায় আবির হোসেন নামের আরও একজন গুরুতর আহত হয়েছেন...",
-   "file": "2027-01-01-750627933.jpg",
-   "link": "https://www.jagonews24.com/country/news/1196155",
+  "18": {
+   "card_tag": "অপরাধ",
+   "created": "2027-01-02T09:08:13.304649+00:00",
+   "date": "2027-01-02",
+   "description": "",
+   "file": "2027-01-02-880893306.jpg",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5Ka0FVbzMweS0xcVdwWjQ3c2Yzc3g3QjJMbUhUNFJsTk5aVm16dkRiekQzcEZJcllRamdpZU5fcjAwLVlHUG1USURPZFNFWDBYTGhOMmo1X2xRZ0Rmd1BSRC1lZw?oc=5",
    "raw_file": "",
    "safety": null,
-   "source": "জাগো নিউজ",
-   "title": "বৈদ্যুতিক খুঁটিতে মোটরসাইকেলের ধাক্কা, শিবির নেতা নিহত"
+   "source": "নয়াদিগন্ত",
+   "title": "ইরানে মার্কিন-ইসরাইলি হামলায় নিহত ১৩"
   },
-  "5": {
-   "card_tag": "জাতীয়",
-   "created": "2026-12-31T20:57:08.934810+00:00",
-   "date": "2027-01-01",
-   "description": "ক্র্যাবের নতুন নেতৃত্বে আলাউদ্দিন আরিফ ও সিরাজুল ইসলাম",
-   "file": "2027-01-01-750628938.jpg",
-   "link": "https://www.prothomalo.com/bangladesh/n87obtljip",
-   "raw_file": "raw-2027-01-01-750628938.avif",
+  "19": {
+   "card_tag": "আন্তর্জাতিক",
+   "created": "2027-01-02T09:08:13.916302+00:00",
+   "date": "2027-01-02",
+   "description": "",
+   "file": "2027-01-02-880893918.jpg",
+   "link": "https://news.google.com/rss/articles/CBMivgVBVV95cUxPMXNxbDR3REJfbkFTcWx5Q0Y5UjhBemt5S3BWOTFzYnZXVmdsUXpMajZrU2VLNXE2OGRicHlrazdwenRnMURZb0g1Wkw1cUVuUDNuUlBWSDBLdlFPY295RFZWUHZwbV9YVDZDMjhUVTkybW9ZQkVoNm1aaU4yTk9wUzdlSkd1d1U4bUg3YnkxbjNDU1JQLWFxQVVGWHBvMzN1WW5wQmNTRFREZ2FuQS1NdGw4VmFSbjNsQ3liRHBobE52ZHBpS19VS0szSGVtSTgzbVAyaGlPUkNXZXVUTTBrbGJSdmFVLUtiLUc2OURxYUdNUEgyUDZncmJYSENWYnpxcERLekxkOE5WMWZEWTF4LTZyaF9rV2R1M1N1aklQWGljTkRuY0EzZlpVc3pSRGxNNVF2TXQ4a0p5anhWdDcyams1Vll3MGVmekVSTWhMYzczaVJYa053bDF6bnV6eWhUTC1jNkJzTUpnc2NOTkV5cDVQenFQZHY3OFRud19uNFpIbmVlX3I5UlhUd0EzWTVtTkJmZ2VXYjl4SFBCMnVuc2p1b3R2SjhRc1hRWkJIeFZhd2dtOG5ySGhjbU9yUGJ1LTlWNG43QVhQTzI4SFVSOUtBMjF2RXd3Y19tTzNDeW9samotZTZKTk9nRWQwdFFJUWNIOU5hb3BKaTNjcHJyMHhwMjJ5OF9rSHFwTGxJTlM2aGFWUTRaLTg5RHlOaUJuQzRrSmdpTWN6Z3E2b0pOZUhkRUhxM0I1MkVRTDBpUEJETDJqSHVZNnRvTDVvc0RZbnBCcGRhZmpEQzFBOUZHQmRwbU83OTdKSU4yMHZKRGE4UkttaXhqOHpYdi1MRUVoTlhTdllRaFoyN0d3Q3JDNnotOE1teG04Q1ZjU2FsdlpSeEdZR3FOTlIyaXJLRWhKMUQ1QUh2VE8tOHdVX2c?oc=5",
+   "raw_file": "",
    "safety": null,
-   "source": "প্রথম আলো",
-   "title": "ক্র্যাবের সভাপতি আলাউদ্দিন, সাধারণ সম্পাদক সিরাজুল"
+   "source": "সমকাল",
+   "title": "ইরানের ক্ষেপণাস্ত্রের ধ্বংসাবশেষ পড়ে দুবাইয়ে ভারতীয় নিহত"
+  },
+  "20": {
+   "card_tag": "শিক্ষা",
+   "created": "2027-01-02T09:08:14.565002+00:00",
+   "date": "2027-01-02",
+   "description": "বাকৃবি: বাংলাদেশ কৃষি বিশ্ববিদ্যালয়ে (বাকৃবি) ২০২৬-২৭ শিক্ষাবর্ষের কৃষি গুচ্ছ ভর্তি পরীক্ষায় প্রক্সি (অন্যের হয়ে পরীক্ষা দেওয়া) দিতে এসে জালিয়াতির অভিযোগে ডিভাইসসহ এক ব্যক্তিকে আটক করা হয়েছে এবং তার সহযোগীকে আটকের…",
+   "file": "2027-01-02-880894568.jpg",
+   "link": "https://sarabangla.net/education/post-1240202/",
+   "raw_file": "raw-2027-01-02-880894568.jpg",
+   "safety": null,
+   "source": "সারাবাংলা",
+   "title": "কৃষি গুচ্ছ ভর্তি পরীক্ষায় প্রক্সি দিতে এসে ২ জন আটক, ৩০ হাজার টাকা লেনদেনের দাবি"
   },
   "6": {
    "card_tag": "আবহাওয়া",
@@ -316,6 +319,42 @@
   [
    "গড়া ছাড়া ঢাকা দুর্নীতিমুক্ত নেতৃত্ব নয় রহমান শফিকুর সম্ভব সৎ",
    "2027-01-01T18:13:20.500481+00:00"
+  ],
+  [
+   "আসছে চাকরিজীবীদের ছুটির টানা দিনের বছরের শুরুতেই সুযোগ",
+   "2027-01-02T09:08:09.621629+00:00"
+  ],
+  [
+   "অভিজ্ঞতা আবেদনের ছাড়াও নিয়োগ বিজ্ঞপ্তি ব্যাংকে সিটি সুযোগ",
+   "2027-01-02T09:08:09.627702+00:00"
+  ],
+  [
+   "উদ্যোগ করার চাকরিতে প্রবেশের বয়সসীমা সরকারি ৩৫",
+   "2027-01-02T09:08:09.628078+00:00"
+  ],
+  [
+   "জানুয়ারি রাশিফল সপ্তাহের",
+   "2027-01-02T09:08:09.632436+00:00"
+  ],
+  [
+   "অতিরিক্ত আইশৃঙ্খলা করেছে গোপালগঞ্জে নয় বলপ্রয়োগ বাহিনী সন্ত্রাসীরাই",
+   "2027-01-02T09:08:18.308469+00:00"
+  ],
+  [
+   "আহত দুর্ঘটনায় নিহত বছরে বিদায়ী সড়ক ১৪৯৮৩ ৬৯৬৩ ৯২৬২",
+   "2027-01-02T09:08:18.805406+00:00"
+  ],
+  [
+   "ইরানে ইসরাইলি নিহত মার্কিন হামলায় ১৩",
+   "2027-01-02T09:08:19.409782+00:00"
+  ],
+  [
+   "ইরানের ক্ষেপণাস্ত্রের দুবাইয়ে ধ্বংসাবশেষ নিহত পড়ে ভারতীয়",
+   "2027-01-02T09:08:19.955007+00:00"
+  ],
+  [
+   "আটক এসে কৃষি গুচ্ছ জন টাকা দাবি দিতে পরীক্ষায় প্রক্সি ভর্তি লেনদেনের হাজার ৩০",
+   "2027-01-02T09:08:20.492195+00:00"
   ]
  ],
  "seen_urls": {
@@ -330,22 +369,31 @@
   "news.google.com/rss/articles/cbmiaefvx3lxte9ft3rwbxfrsnqtsjliburjx08yemftn2i1vk9xv2jtel9leu42mfhszwxonnbfnjdqy0jtvkzzwjrjmwngsnkzc3fasxhqy3pwsm9fmzg4eg5ic1v4bzrmetrwvulnsum00gfuqvvfexfmuc1tc0drrdfpdnazv1dqrllltvm4q1ywsxnnbl9qb2k4rti2q2rur2fyn2qxdlpqejnsnfpxmw01mkpssnrcm2vztw9unw9kwwrrdnfgv0mxn3vivvrinjktx0j1zta0bgotctbodwc": "2027-01-01T09:45:55.896495+00:00",
   "news.google.com/rss/articles/cbmiaefvx3lxtfbfr2pfn2duxzg3x3j0cuz6qxvzx1znr2vhzxo3sk04qukyzjm2evrwdvezby1jvxpox2h4btnfrkppvxdjlvl5a3hgoddynkzjz3zhm044adljqktmymv1sjfetne1x3rv": "2027-01-01T09:45:55.902549+00:00",
   "news.google.com/rss/articles/cbmibkfvx3lxtfbfoxjaog0wagtybmezownfrwhsxzvft0k4blhxdmfsahbnvwhqstdzou14z2zrztr2vgfxv052etjovzazsfyzvwrjwmxynfawelbswhrfbg8yvmxhbuuyzvq0vnppauxhqufluwnb": "2027-01-01T18:13:12.673704+00:00",
+  "news.google.com/rss/articles/cbmigwrbvv95cuxqz2v4ee5hzfpmv09baku5u1nrcu1nyvczou94rxnhegjdzjfpampxqwpjynfsvnjhz2jjue55mwnlvhzineu1z3o1v0mwmvpimxv6wjdqug9lv0rawe9sbhlrehpzeg04rnjcr01btddoulhqcuu2r3nsyy00wmdlemu3a0xzdf8taznqumdhmdlorzrdlvlms2itd0xzzlnlvw5htva0yvpsudnytururf8wnvm2ck1qutg3bxy4ou42wwuxtvkwwhy1wviwlwnkulvpmeu5bxvty09kvvbnekvxsjz0yxvllupnvhb6zgdhunzsofbsdnjsy3hmsxfrvwxku3p1u1rpdwtizy16cwnrallsc0rozlzpcnnise5nnemzngffmgg2rurhrmhyc1f5vlj4sklhauvqwwlndhduc3g5szk0b2jfswfvtlf2bmdwmtjjtle2u2hswjftu0rwanbsaud3uhqxuu4xtupwyvj1mnjwmg4tmxvmdlnrof9hvu56tndpn3rru0szmzd2r05tzxfyrtndsdexsxjqu1pbuv9un0zocwtvv0tprexsa3bsytfqv05jsxlmbmkyz2q2rxrqvul6mfzouefpu0i2nlkts3cybgpox1jrve1ttevfog9lef8tal9tqjrtekjmowm5ddh5wwrozthkyw": "2027-01-02T09:08:09.621629+00:00",
   "news.google.com/rss/articles/cbmikgdbvv95cuxquw8xwdnmx29wmndjak5aagiymtb0b3lis1dptnngdwfudjldzzq5efg5yum2mfq2c2nebfvhthk4n2r5z0ozmdzveetjsulooejwckl4odvuzklbdwpsehp1x29jctfurmrnwu9sufrcttitltlyqmc2nxhotjf4uhhlsunfztnyzgpjnw1kswhyejh2ovz2n29qyvq1mkp5cwtqzuxwchlktudyukg3vnnbzglotdv0zdbfcndym3m3ztzwwhy1d3lycuxhndzln05zsfluvellu2rryjrvmetuclf1vk94q0dkaxrsv0iwrjrhtvnjdwhpvti2b0rzwtattkzwstvlsf82metoyk45eljjc3oxu01yodmts2nkow1xtm4ybjnytwxqadk5mmxyu3zjee9zbuvrbkzqegfxthn6ze5cnnpby2jvc3pkcghmagvgc25vqxfua3jvaxbfmuh2dwxxaxrmrtz2twlxzzlzsutsv3bqslc0nfzhmmzzu0drdwt3n0pfovvwczriyvnvnvoyu2lpu2y0ewrus0flblvusjlkrfn2mwj1cvdnuthvq0pob0poewqzb2rpnzu4sk1xwlvbaznkalfwshk1slpmskrlstzlqwxsbmnyckzwunh6ck9ru2xztnbzuzzwsvhzz2s4lxq2c2dqoxvsmexsz0nzsfgzuwhfbglmqmhpotf0nwnowfc2eg9yugvubg9zzfjlqk95suqzr1vfv1ldofhtdwxeauxtykvjogxhekryawixufe5xzhnu2non2dut19cug9hz0poevjmbtyttvpnne9uc2s3edjvae5drzgtelu2mvvpnji2bejwngcwm1vjmedybmrvd3gzmgvhql9xr3m0shnroupka19jdhhkrvvtzzbxeg8wohznn21rvc1zbjf5zk5fylpqzfnlrlpxus1ua0w5dgndsflewgfrqtj5qlhpwfh2ludss2htnnlhbty3t1r0d0fvei1os1bgr0zwunfjwgjlee10txvvu2lyajdtmvrwbzrzt3lus2jhv1zgoxzyunowyupin2ptmdbgverdowjsnmhlrfhideg1bjjkethxnkrgaergt2r3tu9vtgs4ddhyzffqcufamne4zjdvs1dsuedhwxhqmgzymvm0cwe3a2pjamv6sfrjs09kvlllwehoc3p4nzbtnllnugi0zw": "2026-12-31T20:57:04.370532+00:00",
   "news.google.com/rss/articles/cbmimwrbvv95cuxqalftqzi2zxjtwfhqeljwzmnobwpdmvjkz2r1uwjjnjnvveoyuxe4ymjpltjeqlnrel9rzjntwxnoqzntmmpsazbpwdnjx3pvyldotufzdnprm19fwugytwf2y0jcskldrhvozehzwlzlbxfpmuznc2hduvfst2rnt3jcmtzkew9ya3vbd3nqamvtdw81mkl4dgn0dnzpoghodmdxr3b2wfbezmz0qnbfouhuytznuvzaywtittlpwkp6s1facwfiwvfxovlwvi1tzxpyddd2egvtrxrnvgn6zgktueg3wfvlq1d6mmeym1rjotbpngn3a3hvn0izwdrtsdjkswfds3zvzxdxyk9ubzjbn2vbcte0twxeoxbzowfjcxb6oxl3zk1fylrfnktebffebet6nwnat3vpz3awb3pcyujls0g0me9sdglrtdzhef9jz01rwhzvls1jmtjxvznrmwpyunv0uv90as11wfdpaulnden5r240cmziemzbvkxragtmulu2t3lnvxyxz2dqc0vkoeszrkzqqtqtegrxv1bjbtr0ckrqwkt4ewhem1drru5ock4yejjhveppn00xnmjqcflqbhu2awowtxuwvmlbn2fqukvnvwz4ujy4eutms2nqa21mouxicmgwvu9fwlmzywyyyxu2zffqymjpevjxywpdtkewzwlfzln4udjxv2fgekpmtdiboarbvv95cuxqdzjovnftmveybzluwfzemfprqnv2u21ux3bgs1brnm1rahdsakfuwfownmy3shnxref2dzfntxv5rerhblvyc25quho1sdm3vedhd1k4nejczy1zz0vmzm92zdjvyk1lvmdwv0nea3vobui2wkrzdlztuhrxoevlbke3sgvnqndwdlriu09xdfzex3fyvhu1wxnxeww1ttdlqw9szji5amfzwthlde9ldnnqvxu4ndfzahnyaxpmvxbfy0vhtgfftfhkv0n6us1qmmtjuwjpsjh5tw9wtmxcbtluswf3nmctstlrrwzxqxq5dxzcsk1fnhbnuv8wczlfnu5qagyyzlhld0vdaxvcq0i2ytr2ouphytjuaejrr1d6dmpmqjrusk9heke0uw51emxpytv5yllwzezkzgtwnm0wx2t6r2d2nlhieeu3u3vhall5zmtjdla4x25gqutwznbwqzy1lu5hsehomgvkcmpnalcztjduatdvufq3wjnocxb5bejtsdnsr2vqbg80mfdjcnozevr5dlltd0e1z1u5q244a2jlndzct2hfrevmr01pnm5gb2vndjlvsklqalezrzhvwgrvuw1rckljx3dhrglzy2jhejrtmexvemnma3nxzkl3bdl2bthftxpyrwcyy2rpsdq4vwvrmen5uenqsmvucv9msth2n0vtenlstm52rdjkyvjhzm5quxri": "2027-01-01T18:13:19.541101+00:00",
   "news.google.com/rss/articles/cbmipavbvv95cuxozfv0u1m1qzbuqzvfqxhzog1ht1l4yznku2hnwkk2evdpcfdxafpeelb4s2tizxfkzudhrtc2rei1ae1yduzmxzbtqtnwdg9yatkwze9nm3niewhndutvczvjmlfpuffeoghws0nrothpbm1fz3bjchfloef0b3lhqmjsbvrkb2jvc1vurnjquuptt0jws19wtxfxeffxa2ppeun3wlhhd1rielzlcwgtse9trtn5zjfhww5revlfs1lyc2z6mnb2sfnlv2fglwfgr3vobukxtuc4udlptda3uejrovmynjlwbepqy0vsaddgwkv0b2vpv0lyy19nunk0sgrvcw44nwn5dmxxtxbkq1dbblb0ajnkm2rzv3bovmn4vex5t0lfme54sdnvqvrazi1wy3zovk13x1ppbkfkqmp2a1hcq2t1wtn3wkd3strlqjjpykp0d0rxvtbalwphbdfmzf9pbjdhamo2efczmznjyjl6smlnmgpzruhbaklzmgn4se51zvfztejmr0rqsndss3m3burhowpabfh4dhnmshbfuy10wja4r1m4dfb1uulwsflymlowdvjqzezzmerumnvxahuwvjbztzl1nxnwn1dmqlvzaklhqtd2akjtthpix2nqqtfsrldmckdhsm1zrnhls1rtt2fbaglzrjy5tnbwcxj6zha4ef9gweoxotfiuvbrrw9nufrutwxzm0liz1dpu1pldnveywlzttlfbnloludimhdvrl9oudbnb0hybzzjzddzn2fxce9lywhzalbyveptrjnpumhntexhamzfsjbwrjfinmpbq0cyy1n3edfzduf2umfox2dsng5wyxvaahb1dzutcg9uyktkdtaxoxnlcznerwdrwuvtddds": "2026-12-31T20:57:12.350306+00:00",
   "news.google.com/rss/articles/cbmirefvx3lxte5maljsz0jqbhpmq25eewlxq2dlmmhithk4sxcwd05bsxjsylzodzbnx2hwbelnbgxfmwzmlxhxagzin0j5": "2027-01-01T09:46:05.524562+00:00",
+  "news.google.com/rss/articles/cbmisgrbvv95cuxqytk1ntdyludyuznvshvxml95bc1mseszthnlx2frwtbhuuq0efnkb2teymrrudl1m3jytlbtwdzzqllgx3bomfp3ahfgywdvvvizulj1wwv0ztlxedbwtlbhrg0wt3bhyw9zzzrhdgzlnm8zumdfm3bultr2yuzmekjsowpyohg2vlbdx1bxak43y0l3albdmnlir2nxv2o1x0lnq3ffq2dnc0r4dxhmdejqvzrzav9yns1tlu5hmletslhxre5sres3zvnubedpwhburkrkaefvbtlbatbru1lcbvnvm2vuwlqyn2qxvnotmw9pwl95dlnwmxpbb1ltcerwm1bwc2x5bmeyc3ljte54elplyxl0bkxuefvfslvvznzjswnrrznhz3npb3noytfruunryvjlnnrwsha4cme1rw9ttfdxzy14tmqwtju2uzhmt1vwvwhsmuwwqmf4d1k2t1nkqju1t3rhcnfgthdwss1wm2lvnnjcmvaxa25fwvrwbfzvtkf1nkzpwtdix19mwdf0azhtuw1tmlhmr1oxa1bxazrqexzns3vquxbpnljbcgv5c0m0smnlzgrna3u0umw2rlvzvtdty2owoezqdenjwfzsverbnvrllwhwdzrwbnp5mkjvmk5ivlgtvuxvz3jlwvhqx1fnbdhot0j4ctnowujnyndmaxrrttnwrfvyt1vwmnuzehiztevrbldymufmt3nmtwpqml9pzmpr0gg3befvx3lxtfbntzjhsgkzoe1ewvozq29rytjzvw1gawlvmu4ttdfwauvvqxd5vevcyjvvdjjtz3u2c2jom1dqaldja05zcxvbyvq2s3kzwui3vvo0a2dtago3x3vzzwvvbc1sblv6ctjwyk4ys0dfefzlbmdgrdzymut6utv1ouw0mhvknw9bszdetkewdgp4zhy1dnk5vho0nuvbzv91serwzgxtsen1ui1pytr4agx1veprcmriwfvxq3bkbgxprnlusm9qsuiyqkltnxj4enhknexka1pgvjd3x0njvetlrxvusm5sdtvqrkpars1ieg1wrzbneljkn2twwlfmmmhfnkfen3rfauzmsvllvug4dzlpmwvprm9sexnuctg0qu5iz1hyewjusffmnnhsotricv9inzj3njfvrxn2uzzwmnlkr1ftrfj4dhaycufanxnrneoyt1a2mvvmvdbitnfxwwm3cxdprnc2rkzwsfnkq1pqskhwbho0vmxwzekyve9ichlhmdz3v21kzzlostzddm80s0zuuvrlogzink1pdg5qmjf4mfnlvk9dn0r5nk5irvjoqxi5vvbls2wxtehhq3y3qmp2b0tlu0fyzhaybmplcvhks01zetvqcv9jc1vmmu8tugleuu04vvjly3bhtw4xumfartbkr2dalwt6rtbmmxrrwhrua084czrsu21newdiqtnlngfyym50twxioexpoetbulkzowloahvzqksyqng0rq": "2027-01-02T09:08:09.628078+00:00",
   "news.google.com/rss/articles/cbmiskfvx3lxte9tdvz0s3pnqvv3bwxsslzkrfzuelzbsvnuddbsa2jrbja4euljszjoekljcfrsx3pncglhzetjburwmvrsajh3uwl3": "2027-01-01T09:46:04.344012+00:00",
   "news.google.com/rss/articles/cbmitefvx3lxte55cktmbjhdr2jxog9yvhdyddjvvmhwcuramzvllus4u1jrzvnmbwewbejrbdbctnlomuvobhpuq1f4b1jcwgvfdezwnjk": "2027-01-01T18:13:12.675978+00:00",
   "news.google.com/rss/articles/cbmitkfvx3lxte1fczfly2n4ufvju2xfexk5tfqxvgxoogpfznuxmug0dlf6ae5qwwq5mwu2ujzvtjrlu1hfanvhuwxkcllmwv93a1ruuvdrqq": "2027-01-01T18:13:12.670981+00:00",
+  "news.google.com/rss/articles/cbmitkfvx3lxte1muvptuuk3exl4wgg4zfpqr29nsgrovhpwd2diuwtkrhitn1dhafhub0v2qmxbdki2elk2sl91ukfobwdea1mycfz6whlndw": "2027-01-02T09:08:18.805406+00:00",
   "news.google.com/rss/articles/cbmitkfvx3lxtfbfcdlteup1r0zszk5vtk5vnjvlagr3axgzcxdfd1vzmzm3smy3dee0uxdcb2rsrmp1lukwqxplc2zudjz0ejfobi1lswdyuq": "2027-01-01T18:13:12.675650+00:00",
   "news.google.com/rss/articles/cbmiuefvx3lxtfaxvgwynutizw5sohu3wxdulwltvwzlrnmxslnor2r3cwtmchowwmhpwhrrexnwmi1jmvo5c2cyythvcmvhevfnunlzqupsdxcx": "2027-01-01T18:13:12.676550+00:00",
+  "news.google.com/rss/articles/cbmivgvbvv95cuxpmxnxbdr3rejfbkftcwx5q0y5ujhbemt5s3bwotfzynzxvmdsuxpmajzru2vlnxe2ogrichlrazdwenrnmurzb0g1wkw1cuvuudnuulbwsdbldlfpy295rfzwuhzwbv9yvdzdmjhuvtkybw9zqkvonm1aau4ytk9wuzdlskd1d1u4bug3ynkxbjndu1jqlwfxqvvgwhbvmzn1ww5wqmntrfrez2fuqs1ndgw4vmfsbjnsq3lirhbobe52zhbps19vs0szsgvtstgzbvayaglpuknxzxvuttbrbgjsdmfvlutiluc2ourxyudnuegyudzncmjysenwynpxcerlekxkoe5wmwzewtf4ltzyaf9rv2r1m1n1aklqwgljtkruy0ezzlpvc3psrgxnnvf2txq4a0p5anhwddcyams1vll3mgvmekvstwhmyzczavjya053bdf6bnv6ewhutc1jnkjztupnc2notkv5cdvqenfqzhy3ofrud19unfpibmvlx3i5ulhud0ezwtvttkjmz2vxyjl4sfbcmnvuc2p1b3r2sjhrc1hrwkjiefzhd2dtog5ysghjbu9yugj1ltlwng43qvhqtzi4sfvsoutbmjf2rxd3y19ttzndew9samotztzktk9nrwqwdffjuwniou5hb3bkatnjchjymhhwmjj5of9rshfwtgxjtlm2agfwutraltg5rhloaujuqzrrsmdptwn6z3e2b0pozuhkruhxm0i1mkvrtdbpuejetdjqshvznnrvtdvvc0rzbnbccgrhzmpeqzfbouzhqmrwbu83otdksu4ymhzkrge4ukttaxhqohpydi1mruvotlhtdllrafoyn0d3q3jdnnotoe1teg04q1zju2fsdlpseedzr3fotliyaxjlrwhkmuq1quh2ve8tohdvx2c": "2027-01-02T09:08:19.955007+00:00",
+  "news.google.com/rss/articles/cbmiwkfvx3lxte1jwmnfwjmynulpqmdieljishy1zwpxs1njqnnhqlbuzxoxbnk5rkljekh3qkhkdhfvunrjv2zdmg1wnwjaujhrty1fbmnlemnfwxfaaujyrmz5d9ibukfvx3lxte5wz2ozwkx3bhvfrnzwegxsdwnhakpqt1biwufmc21imgjobkk0azlix0zzs3hyoxjpumtpoe1ulutuetf0c05ttzzxnna3sklyd1e": "2027-01-02T09:08:09.632436+00:00",
   "news.google.com/rss/articles/cbmixefvx3lxte9nwerumtrizdrvvxjhvxvqd19fwllkyzbwslznz0jmaetqr1a5x1prduhrs0twykitodbmdmzzu0xrvxjinxvzbum1mfp1elnsvxjan0qxbknuu3vd": "2027-01-01T18:13:12.671596+00:00",
+  "news.google.com/rss/articles/cbmiy0fvx3lxte5ka0fvbzmwes0xcvdwwjq3c2yzc3g3qjjmbuhunfjstk5avm16dkriekqzcezjcllramdpzu5fcjawlvlhug1usurpzfnfwdbytghommo1x2xrz0rmd1bsrc1lzw": "2027-01-02T09:08:19.409782+00:00",
+  "news.google.com/rss/articles/cbmiyefvx3lxte5xunuzywdoelrqn1zyy1bts2tuyzbkltncehnhbmrms3jpagruvmjvdnj2bvvouupbmxjvqvfmmxnvbtbpv1jvew0zu0lvzxhjdtlbmxbkqlbmt3pfn0tsetibzkfvx3lxtfbdvw9sc1zived4shbusnnivuvlwuvlcxdwmlnwu3eylvvfujhmymtav0tpdmy1lvhtdjv0s0fuztb4ykn6ahrmru12djvktgppwe11luriehjlzng4v3diquk4smoxzw": "2027-01-02T09:08:09.627702+00:00",
   "news.google.com/rss/articles/cbmizarbvv95cuxndgnwqlliamr2otnivhiwsll2me1jtutva1phvm9zatblmnjure5ycxjlu2k0cer1vepwddbrvwn3mg40dvzvtnvque0wzgfiada0vldwu0tuwmtidhzntxdkr0n5shlvm2izz0fqogvnudlfr2jdnjbyu29jswzpynjvsujytklotvdtvxpbqlowmgvvwkptqwlrc1d1bnzrlutysu0tehfds3n5cutmuy1lrvmxuw11zgfyujburjjhznbfwthizuf4cgppegw5ckzywfnlb3i3ytfwazfuu1fkwvlpck83sxrkqupowmhyenj1dgp5t2jesw96bfzvogu1c09ktnnsy29nzdlrrhu2bxu2y3bzn2zlu3a1cwg2bxpkeu9wquvaetlvmw80wdhrmtzrddbrvhfkoge5ymxqt1hkvtu0qwvdluzktfjlbl9vn3vrsv90t1fcufq0sjb6rfczbfdnthztoudkyu9wceffzxl2mwnkv3dkwgn0zmcwsndst3k4dhvjvglmb0znvkz4mdvqsxl3vutkudn3oxbtrlbrttqtaxdncmy5surcwenhcjb5s2exqtvnzffcejffywznwnr1zznvrxjpnnuwsvn3ef9neg9qstc3tjjuyudxtgc4q1firexuzhp3vvd2czi1duo1elhlv0hsrl9yzzhgvha1cen2umzlwdlvclznds1scelzukdqndfomgjnafgytlrxntnzchldexa2svdem0vyc3lrtmzzq0nkzuvkndhfaztsadieqvvfexfmttdiuvpxqlj5vtbndwriukdzekxnzhz4r2fczezpuez5a2ozn0hnnwk2wg5qnen6sfvob3hsvudoanhlqjqxltnkr1fxcfljdxzesmv2uzfqnndnmkg3szz4eup4euhxd0rxmjnxadzdzjrbnu85sv9lcfiwzhnjvnexouiya2hqz1parze3zxzrd2lbalp1u29lem5qwfjpeedanhncuuvzt2p0wkxrrjhmchphd1f0rtzscnrfqtd6nwexz2l2sde3qli2atfrrwszvldedumxrhkzuflvcmf5d0q2wddizmxfdfrxyw9hotrxqlyywuiwwdvtujdpwvfptxi0btjmry15bzjynkhbbwl6uxnvvenacl9numzyt2tkww8ys1jicmhbeg41tznxu0febez0v0npz0nomwnubexqvfnowwpgrwpqahk5bvpeltnjmznpa01uugtdc093z2rotdzvvu5dzhzwmtjfsfzfs2drsu1tzjnvz1z2yus4n080ngxwuxforvbolwjznefmbhyxzkxxsuzhyw1rdxpjq2dqavj1ty1mqmr5wwfmbljzu2xlul92rhl0uglfaglqqju2ny1zrllrdxjvvtfkq1v0rnl4nfo0q0fmbfhrchd5rdmytvhfsw9vbwf1v2nxdnjmudzryndmuzdgd2rbwmlxzhhsenzqvzjeyknnvxc1vfqwvk9aum1orwraweplvjhtymrwcmdpvnvcaxzotddlr3pgmw5qulbeovphehpim1rrz0etc3zdcgtb": "2026-12-31T20:57:04.371291+00:00",
   "news.google.com/rss/articles/cbmizkfvx3lxte9xt3pfm2dudvp1umxanznbm3judwuxmunhbut0vlrnqjngzvjnn1bqvepktvn0qzluzhlgzhy4oezfvnu5mlppm0ngnhbfogtuy0jhsetrtdvkv1rstetkwvjatgqyuq": "2027-01-01T09:45:55.893619+00:00",
   "prothomalo.com/bangladesh/capital/88310quw9k": "2026-12-31T20:57:11.838935+00:00",
   "prothomalo.com/bangladesh/n87obtljip": "2026-12-31T20:57:13.310492+00:00",
   "sarabangla.net/chittagong/post-1240134": "2027-01-01T18:13:19.110981+00:00",
   "sarabangla.net/education/post-1240130": "2027-01-01T18:13:18.612390+00:00",
+  "sarabangla.net/education/post-1240202": "2027-01-02T09:08:20.492195+00:00",
+  "sarabangla.net/news/crime/post-1240225": "2027-01-02T09:08:18.308469+00:00",
   "sarabangla.net/news/national/post-1240045": "2027-01-01T18:13:12.676737+00:00",
   "sarabangla.net/politics/post-1239944": "2027-01-01T09:46:04.935854+00:00",
   "sarabangla.net/politics/post-1240035": "2027-01-01T18:13:20.007619+00:00",
